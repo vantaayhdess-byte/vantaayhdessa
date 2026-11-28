@@ -31,9 +31,10 @@ export default function Home() {
               <a className="button" href="/toiminta">
                 Tutustu toimintaan <span>→</span>
               </a>
-              <a className="button outline" href="/yhteystiedot">
-                Tule mukaan
-              </a>
+             
+              <a className="button" href="/toimintakalenteri">
+              Katso toimintakalenteri →
+            </a>
             </div>
           </div>
         </section>
@@ -67,74 +68,14 @@ export default function Home() {
               sizes="(max-width: 800px) 90vw, 560px"
             />
             <div></div>
+            
           </div>
         </section>
         
        
         
-        <section className="section calendar-preview">
-          <div>
-            <div className="eyebrow">KOHTAAMISIA ARJESSA</div>
-            <h2>
-              Nähdään
-              <br />
-              <span>toiminnassa.</span>
-            </h2>
-            <p>
-              Liikuntaa, neuvontaa ja yhteistä tekemistä. Tutustu ohjelmaan ja
-              kysy ajantasaisista ryhmistä.
-            </p>
-            <a className="button" href="/toimintakalenteri">
-              Katso toimintakalenteri →
-            </a>
-          </div>
-          <div className="agenda">
-            <a href="/toimintakalenteri">
-              <span>01</span>
-              <div>
-                <h3>Harrastustoiminta</h3>
-                <p>Lapsille ja nuorille · eri puolilla Vantaata</p>
-              </div>
-              ↗
-            </a>
-            <a href="/toimintakalenteri">
-              <span>02</span>
-              <div>
-                <h3>Jalkautuva nuorisotyö ja kerhotoiminta</h3>
-                <p>Lapsille ja nuorille · eri puolilla Vantaata</p>
-              </div>
-              ↗
-            </a>
-            
-            
-            <a href="/toimintakalenteri">
-              <span>03</span>
-              <div>
-                <h3>Monikielinen neuvonta</h3>
-                <p>Tukea arkeen · ajanvarauksella</p>
-              </div>
-              ↗
-            </a>
-            <a href="/toimintakalenteri">
-              <span>04</span>
-              <div>
-                <h3>Yhteinen pöytä</h3>
-                <p>Ruokajakelu · toimintakeskus</p>
-              </div>
-              
-              ↗
-            </a>
-          </div>
-        </section>
-        <section className="cta">
-          <div>
-            <h2>Hyvä arki syntyy yhdessä.</h2>
-            <p>Tule tutustumaan, kysy lisää tai lähde mukaan toimintaan.</p>
-          </div>
-          <a className="button light" href="/yhteystiedot">
-            Ota yhteyttä →
-          </a>
-        </section>
+       
+       
       </main>
       <Footer />
     </>

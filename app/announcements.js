@@ -3,24 +3,24 @@
 // Labada qaybood mid kasta si gooni ah ayaa loo shidi karaa.
 
 export const eventAnnouncement = {
-  visibility: "hide",
-  label: "TULEVA TAPAHTUMA",
-  title: "Bisha Ramadaan",
-  titleAccent: "oo soo dhawaatay", // Qaybta buluugga ah ee cinwaanka.
+  visibility: "show",
+  label: "KERHOT JA NUORTEN ILLAT JATKUVAT! 🎉",
+  title: "Tule tutustumaan.",
+  titleAccent: "Kysy lisää tai lähde mukaan toimintaan!", // Qaybta buluugga ah ee cinwaanka.
   paragraphs: [
-    "Munaasabada ciida waxaan idiinku hampiyaynaynaa in bishii ramadaan soo dhawaatay .",
+    "",
   ],
 
   // Sawirka dhig public/images, halkan public laguma qoro.
   // Tusaale: "/images/kesajuhla.jpg"
-  image: "/images/MM.jpg",
+  image: "/images/VY.jpg",
   imageAlt: "Vaihda tähän tapahtumakuvan kuvaus",
   // "contain" = sawirka oo dhan; "cover" = buuxi meesha sawirka.
   imageFit: "contain",
 
   // Ku qor waqtiga iyo goobta. Ka tag "" haddii aan loo baahnayn.
-  when: "maalinta sabtida taariikhda tahay 20.12.2026",
-  where: "myyrmainen hall",
+  when: "",
+  where: "",
   buttonText: "Ota yhteyttä",
   buttonHref: "/yhteystiedot",
 };
@@ -35,6 +35,7 @@ export const secondEventAnnouncement = {
   paragraphs: [
     "Halkan ku qor faahfaahinta munaasabadda labaad.",
     "Halkan ku qor sida looga qayb qaadanayo.",
+    
   ],
   image: "/images/event-placeholder.svg",
   imageAlt: "Sharaxaad kooban oo sawirka munaasabadda labaad ah",

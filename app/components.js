@@ -15,13 +15,7 @@ function Links() {
 export function Header() {
   return (
     <>
-      <div className="topbar">
-        <span>Tervetuloa mukaan — Vantaa yhdessä ry</span>
-        <div>
-          <a href="tel:+358465870831">Puh. 046 587 0831</a>
-          <a href="mailto:info@vantaayhdessary.fi">info@vantaayhdessary.fi</a>
-        </div>
-      </div>
+     
       <header>
         <a className="brand" href="/">
           <img
@@ -51,22 +45,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer>
-      <div className="footer-top">
-        <a className="brand" href="/">
-          <img
-            className="brand-logo"
-            src="/photos/logo.webp"
-            alt="Vantaa yhdessä ry"
-          />
-          <span>Vantaa yhdessä ry</span>
-        </a>
-        <p>
-          Hyvinvoivat perheet.
-          <br />
-          Yhteisöllinen Vantaa .
-        </p>
-        <a href="/yhteystiedot">Rakennetaan yhdessä. ↗</a>
-      </div>
+     
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Vantaa yhdessä ry</span>
         <a
@@ -74,8 +53,10 @@ export function Footer() {
           target="_blank"
           rel="noreferrer"
         >
-          Facebook ↗ 
+          
+        SEURAA MEITÄ SOMESSA: Facebook ↗    
         </a>
+        
         <a
           href="https://www.instagram.com/vantaayhdessary/"
           target="_blank"

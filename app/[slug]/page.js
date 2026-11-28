@@ -9,14 +9,17 @@ const pages = {
     sections: [
       [
         "Tietoa meistä",
-        "Vantaa yhdessä ry on vuoden 2018 alussa perustettu poliittisesti ja uskonnollisesti sitoutumaton yhdistys. Edistämme monikulttuurisen kaupungin asukkaiden hyvinvointia ja osallisuutta.",
+        "Vantaa yhdessä ry on vuoden 2018 alussa perustettu poliittisesti ja uskonnollisesti sitoutumaton yhdistys. Vantaan kaupunki on Suomen monikulttuurisin kunta ja haluamme järjestönä omalta osaltamme edistää kasvavan ja monikulttuuristuvan kaupungin kuntalaisten hyvinvointia ja osallisuutta. ",
       ],
-      [        "Tarkoituksemme",
-        "Tuemme maahanmuuttajien kotoutumista suomalaiseen yhteiskuntaan sekä oman kulttuurin ja kielen säilyttämistä. Edistämme kulttuurien välistä yhteistyötä, kohtaamista ja vuorovaikutusta.",
+      [        "Missio",
+        "Missiomme on edistää yhteisöllisyyttä ja yhdenvertaisuutta, jossa jokaisella on mahdollisuus osallistua, vaikuttaa ja tulla hyväksytyksi omana itsenään.",
+      ],
+      [        "Arvot",
+        "Yhteisölähtöisyys ja yhdenvertaisuus ohjaavat kaikkea toimintaamme.",
       ],
       [
-        "Arvomme",
-        "Yhteisölähtöisyys ja yhdenvertaisuus ohjaavat toimintaamme. Tuemme erityisesti lapsiperheiden ja nuorten osallisuutta uudessa kotimaassa.",
+        "Visio",
+        "Visiomme on hyvinvoivat perheet ja nuoret sekä yhteisöllinen Vantaa, jossa jokainen tuntee kuuluvansa yhteisöön ja tulee kohdatuksi yhdenvertaisesti.",
       ],
     ],
   },
@@ -28,15 +31,15 @@ const pages = {
     sections: [
       [
         "Toimintakeskus",
-        "Toiminta- ja kohtaamiskeskuksemme sijaitsee Myyräncolon kulttuuritalon toisessa kerroksessa Länsi-Vantaalla. Se on vapaa-ajan olohuone ja kohtaamispaikka kaikenikäisille. Järjestämme tapahtumia ja työpajoja sekä tarjoamme monikielistä ohjausta ja neuvontaa.",
+        "Toimintakeskus sijaitsee Länsi-Vantaalla Myyräncolon kulttuuritalon toisessa kerroksessa. Se on kaikenikäisille avoin kohtaamispaikka, jonka tavoitteena on edistää vieraskielisten kuntalaisten hyvinvointia ja osallisuutta. Toimintakeskus tarjoaa monipuolista ja helposti lähestyttävää toimintaa. Se on paikka, jossa voi viettää vapaa-aikaa, tavata uusia ihmisiä ja osallistua yhteiseen tekemiseen. Keskuksessa järjestetään tapahtumia ja työpajoja. Lisäksi tarjolla on monikielistä ohjausta ja neuvontaa maahanmuuttajille. Toiminnan tavoitteena on vahvistaa yhteisöllisyyttä, lisätä ihmisten välistä vuorovaikutusta ja edistää hyvää yhteiseloa.",
       ],
       [
-        "Jalkautuva nuorisotyö",
-        "Olemme turvallisia, läsnä olevia aikuisia nuorten arjessa. Tavoitteenamme on ehkäistä syrjäytymistä ja häiriökäyttäytymistä. Teemme yhteistyötä alueellisen nuorisotyön, kirjastojen, kauppakeskusten ja muiden järjestöjen kanssa.",
+        "Jalkautuva nuorisotyö ja kerhotoiminta",
+        "Nuorisotyöllä ja kerhotoiminnalla ehkäistään syrjäytymistä ja häiriökäyttäytymistä, vahvistetaan lasten ja nuorten osallisuutta ja tarjotaan turvallista, mielekästä tekemistä sekä mahdollisuuksia kasvaa osana yhteisöä.",
       ],
       [
         "Matalan kynnyksen harrastustoiminta",
-        "Mahdollistamme lapsille ja nuorille maksutonta harrastamista. Tarjoamme myös aikuisten harrasteliikuntaa, kuten naisten kuntosaliryhmiä ja miesten palloilukerhoja. Ota yhteyttä ja kysy tämänhetkisistä ryhmistä.",
+        "Harrastusten korkeat kustannukset voivat estää monia maahanmuuttajaperheitä tarjoamasta lapsilleen mahdollisuutta harrastaa. Yhdistyksemme tarjoaa maksutonta ja matalan kynnyksen harrastustoimintaa lapsille, nuorille ja aikuisille. Järjestämme viikoittain lasten ja nuorten liikuntaryhmiä sekä aikuisten palloilukerhoja.",
       ],
     ],
   },
@@ -44,27 +47,54 @@ const pages = {
     tag: "TERVETULOA MUKAAN",
     title: "Yhteistä tekemistä viikkoon.",
     intro:
-      "Alla on vanhalta sivustolta siirretty ohjelma. Ajat voivat olla muuttuneet — varmista ajantasainen aikataulu yhdistykseltä ennen osallistumista.",
+      "Toimintakalenteristamme löydät ajantasaiset tiedot toiminnastamme ja aikatauluistamme. Facebook- ja Instagram-sivuillamme jaamme uutisia, tiedotteita sekä kuvia ja videoita yhteisestä tekemisestämme.",
     sections: [
       [
-        "Toimintakeskus",
-        "Jönsaksentie 6 A, 2. kerros, 01600 Vantaa. Vanhan sivuston aukioloajat: ma–pe 16.30–22, la–su 14–22.",
+        "Yhdistyksen kohtaamiskeskuksen toiminta",
+        "Aikuisten olohuonetoiminta ja nuorten vapaa-ajan avoin toiminta. Kohtaamiskeskuksessa tarjotaan kaikenikäisille mahdollisuus yhdessäoloon, kohtaamiseen ja mukavaan tekemiseen.  🕒 Keskiviikosta sunnuntaihin klo 17.00–21.00 📍 Yhdistyksen toimintakeskus.",
+      ],
+      [
+        "Tyttöjen kerho (10–13-vuotiaat)",
+        "Askartelua, pelailua ja läksytukea. 🕒 Torstaisin klo 17.00–19.00 📍 Myyrmäen asukastila. ",
+      ],
+      
+      [
+        "Tyttöjen vapaa-ajan kerho (13–17-vuotiaat)",
+        "Mukavaa yhdessäoloa, toimintaa ja vapaa-ajan tekemistä tytöille. 🕒 Kuukauden ensimmäisenä maanantaina klo 17.00–20.00 📍 Myyrmäen nuorisotalo.",
+      ],
+      [
+        "Poikien kerho (10–15-vuotiaat)",
+        "Pelailua, läksytukea ja mukavaa yhdessäoloa pojille. 🕒 Tiistaisin klo 17.00–20.00 📍 Yhdistyksen toimintakeskus  ",
+        
+      ],
+      [
+        "Nuorten aikuisten illat",
+        "Yhdessäoloa, musiikkia ja monipuolista vapaa-ajan toimintaa nuorille aikuisille. 🕒 keskiviikkoisin klo 17.00–19.00 📍 Skenesali.",
       ],
       [
         "Lasten ja nuorten liikunta",
-        "Hakunila, Lehtikuusen koulu: pe 21–22, la 18–19, su 19–21. Länsimäen koulu: ke 20.30–22, la 15–18, su 18–19. Rajakylän koulu: pe 17–18. Pähkinärinteen koulu: pe–su 20–22. Kilterin koulu, Myyrmäki: pe 19.30–21.30, su 18–20. Harrastukset ovat avoimia ja maksuttomia lapsille ja nuorille.",
-      ],
-      [
-        "Neuvontapalvelut",
-        "Monikielinen neuvonta toimii ajanvarauksella. Varaa aika: info@vantaayhdessary.fi tai 046 587 0831 / 046 844 2177.",
-      ],
-      [
-        "Yhteinen pöytä – ruokajakelu",
-        "Vanhan ohjelman mukaan tiistaisin toimintakeskuksessa klo 11–14. Varmista jakelun ajankohta etukäteen.",
+        "Hakunila, Lehtikuusen koulu: pe 21–22, la 18–19, su 19–21. Länsimäki, Länsimäen koulu: ke 20.30–22, la 15–18, su 18–19. Rajakylä, Rajakylän koulu: pe 17–18. Pähkinärinne, Pähkinärinteen koulu: pe–su 20–22. Myyrmäki, Kilterin koulu: pe 19.30–21.30., su 18–20. Harrastukset ovat avoimia ja maksuttomia lapsille ja nuorille. Tervetuloa mukaan harrastamaan!",
       ],
       [
         "Aikuisten liikuntaryhmät",
-        "Naisten kuntosaliryhmät: sunnuntaisin Myyrmäessä, vanhan ohjelman aikaväli 12–20. Miesten palloilukerho: perjantaisin–sunnuntaisin klo 19–22. Lisätiedot ja ilmoittautuminen: 046 844 2177.",
+        "Miesten palloilukerho Lauantaisin ja sunnuntaisin Myyrmäessä klo 20.00–22.00. Lisätiedot ja ilmoittautuminen: 📞 046 844 2177",
+      ],
+      
+      [
+        "Neuvontapalvelut",
+        "Monikielinen neuvonta tiistaisin klo 10.00-14.00. Muina päivinä palvelemme ajanvarauksella. Voit varata ajan puhelimitse tai sähköpostitse: 📞 046 844 2177 /046 587 0831  📧 info@vantaayhdessary.fi ",
+      ],
+      [
+        "Yhteinen pöytä – ruokajakelu",
+        "Ruokajakelu järjestetään tiistaisin toimintakeskuksessa klo 11.00–14.00.",
+      ],
+      
+      
+      
+      [
+        "Yhteistyökumppanit",
+        "Vantaan kaupunki, Yhteinen pöytä, Tusmo ry, Moniheli ry, FIMU ry, Velmy ry, Sahan-Seura ry, Bass Camp Helsinki ry ja Myyrmäen Lobby.",
+        
       ],
     ],
   },
@@ -75,11 +105,11 @@ const pages = {
       "Haluatko mukaan toimintaan, tarvitsetko neuvontaa tai onko sinulla yhteistyöidea? Ota meihin yhteyttä.",
     sections: [
       [
-        "Vieraile luonamme",
+        "Vieraile toimistollamme",
         "Jönsaksentie 6 A 11, 01600 Vantaa. Myyräncolo – Myyrinpuhos, Myyrmäki. Sovi vierailusta etukäteen.",
       ],
-      ["Soita meille", "046 587 0831 · 046 844 2177"],
-      ["Kirjoita meille", "info@vantaayhdessary.fi"],
+      ["Soita meille", "📞 046 587 0831 · 046 844 2177"],
+      ["Kirjoita meille", "📧 info@vantaayhdessary.fi "],
     ],
   },
 };
@@ -106,18 +136,7 @@ export default async function Page({ params }) {
               <p>{text}</p>
             </article>
           ))}
-          {slug === "yhteystiedot" && (
-            <article>
-              <h2>Henkilökunta</h2>
-              <h3>Mohamed Omar</h3>
-              <a
-                className="text-link"
-                href="mailto:mohamed.omar@vantaayhdessary.fi"
-              >
-                mohamed.omar@vantaayhdessary.fi
-              </a>
-            </article>
-          )}
+          
           <div className="actions">
             <a className="button" href="mailto:info@vantaayhdessary.fi">
               Lähetä sähköpostia ↗
