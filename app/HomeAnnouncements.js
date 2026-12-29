@@ -3,6 +3,33 @@ import {
   secondEventAnnouncement,
   breakingNews,
 } from "./announcements";
+import { publications } from "./publications";
+
+function PublicationFeed() {
+  return (
+    <section className="latest-publications" id="ajankohtaista" aria-labelledby="publications-title">
+      <div className="publication-heading">
+        <div><h2 id="publications-title">Ajankohtaista</h2><p>Vantaa yhdessä ry:n viimeisimmät julkaisut.</p></div>
+        <a className="text-link" href="https://www.instagram.com/vantaayhdessary/" target="_blank" rel="noreferrer">Instagram ↗</a>
+      </div>
+      <div className="publication-grid">
+        {publications.map(post => (
+          <article className="publication-card" key={post.id}>
+            <a className="publication-poster" href={post.image} target="_blank" rel="noreferrer" aria-label={`Avaa juliste: ${post.title}`}>
+              <img src={post.image} alt={post.title} loading="lazy" decoding="async" />
+            </a>
+            <div className="publication-copy">
+              <time className="publication-date" dateTime={post.date}>{post.label}</time>
+              <h3>{post.title}</h3><p>{post.summary}</p>
+              <a className="publication-link" href={post.url} target="_blank" rel="noreferrer">Alkuperäinen julkaisu Instagramissa ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 
 function EventAnnouncement({ event, titleId }) {
   return (
@@ -65,10 +92,11 @@ export default function HomeAnnouncements() {
   const showFirst = eventAnnouncement.visibility === "show";
   const showSecond = secondEventAnnouncement.visibility === "show";
   const showNews = breakingNews.visibility === "show";
-  if (!showFirst && !showSecond && !showNews) return null;
+  if (!showFirst && !showSecond && !showNews && !publications.length) return null;
 
   return (
     <div className="home-announcements">
+      <PublicationFeed />
       {showNews && (
         <aside className="breaking-news" aria-label="Ajankohtaista">
           <span className="news-label">{breakingNews.label}</span>

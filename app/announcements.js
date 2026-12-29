@@ -3,7 +3,7 @@
 // Labada qaybood mid kasta si gooni ah ayaa loo shidi karaa.
 
 export const eventAnnouncement = {
-  visibility: "show",
+  visibility: "hide",
   label: "KERHOT JA NUORTEN ILLAT JATKUVAT! 🎉",
   title: "Tule tutustumaan.",
   titleAccent: "Kysy lisää tai lähde mukaan toimintaan!", // Qaybta buluugga ah ee cinwaanka.
@@ -56,4 +56,3 @@ export const breakingNews = {
   linkText: "",
   linkHref: "",
 };
-
