@@ -1,29 +1,14 @@
 import { notFound } from "next/navigation";
 import { Header, Footer, PageIntro, ActivityNav } from "../components";
 import Week from "../Week";
+import AboutPage from "../AboutPage";
 import { sports } from "../schedule";
 const pages = {
   "tietoa-meista": {
     title: "Vantaa kuuluu meille kaikille.",
     intro:
       "Hyvinvoivat perheet ja yhteisöllinen Vantaa — sitä varten olemme olemassa.",
-    sections: [
-      [
-        "Tietoa meistä",
-        "Vantaa yhdessä ry on vuoden 2018 alussa perustettu poliittisesti ja uskonnollisesti sitoutumaton yhdistys. Vantaan kaupunki on Suomen monikulttuurisin kunta ja haluamme järjestönä omalta osaltamme edistää kasvavan ja monikulttuuristuvan kaupungin kuntalaisten hyvinvointia ja osallisuutta. ",
-      ],
-      [        "Missio",
-        "Missiomme on edistää yhteisöllisyyttä ja yhdenvertaisuutta, jossa jokaisella on mahdollisuus osallistua, vaikuttaa ja tulla hyväksytyksi omana itsenään.",
-      ],
-      [        "Arvot",
-        "Yhteisölähtöisyys ja yhdenvertaisuus ohjaavat kaikkea toimintaamme.",
-      ],
-      [
-        "Visio",
-        "Visiomme on hyvinvoivat perheet ja nuoret sekä yhteisöllinen Vantaa, jossa jokainen tuntee kuuluvansa yhteisöön ja tulee kohdatuksi yhdenvertaisesti.",
-      ],
-      ["Yhteistyökumppanit", "Vantaan kaupunki, Yhteinen pöytä, Tusmo ry, Moniheli ry, FIMU ry, Velmu ry, Sahan-Seura ry, Bass Camp Helsinki ry ja Myyrmäen Lobby."],
-    ],
+    sections: [],
   },
   toiminta: {
     title: "Löydä oma tapasi osallistua.",
@@ -86,7 +71,7 @@ export default async function Page({ params }) {
     <>
       <Header />
       <main id="sisalto">
-        <PageIntro title={p.title}><p>{p.intro}</p>{activity.includes(slug) && <ActivityNav current={`/${slug}`} />}</PageIntro>
+        {slug === "tietoa-meista" ? <AboutPage title={p.title} /> : <PageIntro title={p.title}><p>{p.intro}</p>{activity.includes(slug) && <ActivityNav current={`/${slug}`} />}</PageIntro>}
         {slug === "toimintakalenteri" && <div className="wrap section"><h2 className="sr-only">Viikon tapahtumat päivittäin</h2><Week /></div>}
         {slug === "liikuntavuorot" && (
           <div className="wrap section">
