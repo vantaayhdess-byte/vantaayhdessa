@@ -4,6 +4,7 @@ export const languages = ["fi", "en", "so", "ar"];
 const topicValues = ["Lomakkeet ja hakemukset", "Viranomaisten palvelut", "Asuminen", "Työ ja koulutus", "Lapset, nuoret ja perhe", "Harrastukset ja vapaa-aika", "Kotoutuminen ja suomen kieli", "Jokin muu"];
 const languageValues = ["suomi", "englanti", "somali", "arabia"];
 const dayValues = ["maanantai", "tiistai", "keskiviikko", "torstai", "perjantai"];
+const wayValues = ["Paikan päällä", "Puhelimella", "Teams"];
 const zip = (values, labels) => values.map((value, i) => ({ value, label: labels[i] }));
 
 export const advice = {
@@ -16,6 +17,8 @@ export const advice = {
     langTitle: "Kielet", langs: "Suomi, englanti, somali ja arabia",
     callTitle: "Soita", formTitle: "Pyydä neuvontaa",
     formIntro: "Valitse sopivat vaihtoehdot. Otamme yhteyttä ja sovimme ajan.",
+    way: "Miten haluat saada neuvontaa?", wayLabels: ["Paikan päällä", "Puhelimella", "Teams-videopuhelulla"], wayDetails: ["Tapaamme toimintakeskuksessa.", "Soitamme sinulle sovittuna aikana.", "Lähetämme sinulle linkin. Et tarvitse Teams-tiliä."],
+    phone: "Puhelinnumero", email: "Sähköposti", emailHint: "Lähetämme Teams-linkin tähän osoitteeseen.",
     topics: "Missä asiassa tarvitset apua?", topicsHint: "Voit valita useita.",
     topicLabels: topicValues,
     language: "Millä kielellä haluat neuvontaa?", languageLabels: ["Suomi", "Englanti", "Somali", "Arabia"],
@@ -36,6 +39,8 @@ export const advice = {
     langTitle: "Languages", langs: "Finnish, English, Somali and Arabic",
     callTitle: "Call", formTitle: "Ask for advice",
     formIntro: "Choose what fits you. We will contact you and agree on a time.",
+    way: "How would you like to get advice?", wayLabels: ["In person", "By phone", "Teams video call"], wayDetails: ["We meet at the community centre.", "We call you at the agreed time.", "We send you a link. You do not need a Teams account."],
+    phone: "Phone number", email: "Email", emailHint: "We will send the Teams link to this address.",
     topics: "What do you need help with?", topicsHint: "You can choose more than one.",
     topicLabels: ["Forms and applications", "Public services and authorities", "Housing", "Work and education", "Children, youth and family", "Hobbies and free time", "Settling in and learning Finnish", "Something else"],
     language: "Which language would you like to use?", languageLabels: ["Finnish", "English", "Somali", "Arabic"],
@@ -56,6 +61,8 @@ export const advice = {
     langTitle: "Luqadaha", langs: "Finnish, Ingiriis, Soomaali iyo Carabi",
     callTitle: "Soo wac", formTitle: "Codso talo",
     formIntro: "Dooro waxa kugu habboon. Waan kula soo xiriiri doonnaa si aan ballan u qabsanno.",
+    way: "Sidee ayaad talada u rabtaa?", wayLabels: ["Fool ka fool", "Taleefan", "Wicitaan muuqaal ah (Teams)"], wayDetails: ["Waxaan ku kulannaa xarunta ururka.", "Waan ku soo wici doonnaa wakhtiga la isku raaco.", "Waxaan kuu soo diri doonnaa link. Uma baahnid akoon Teams ah."],
+    phone: "Lambarka taleefanka", email: "Iimayl", emailHint: "Linkiga Teams waxaan u soo diri doonnaa cinwaankan.",
     topics: "Maxaad caawimaad uga baahan tahay?", topicsHint: "Waad dooran kartaa wax ka badan hal.",
     topicLabels: ["Foomamka iyo codsiyada", "Adeegyada dowladda", "Guriyeynta", "Shaqada iyo waxbarashada", "Carruurta, dhallinyarada iyo qoyska", "Hiwaayadaha iyo wakhtiga firaaqada", "La qabsiga iyo barashada af Finnish-ka", "Wax kale"],
     language: "Luqaddee ayaad talada ku rabtaa?", languageLabels: ["Finnish", "Ingiriis", "Soomaali", "Carabi"],
@@ -76,6 +83,8 @@ export const advice = {
     langTitle: "اللغات", langs: "الفنلندية والإنجليزية والصومالية والعربية",
     callTitle: "اتصل بنا", formTitle: "اطلب استشارة",
     formIntro: "اختر ما يناسبك. سنتواصل معك ونتفق على موعد.",
+    way: "كيف تود الحصول على الاستشارة؟", wayLabels: ["حضوريًا", "عبر الهاتف", "مكالمة فيديو عبر Teams"], wayDetails: ["نلتقي في مركز الجمعية.", "نتصل بك في الوقت المتفق عليه.", "نرسل إليك رابطًا. لا تحتاج إلى حساب Teams."],
+    phone: "رقم الهاتف", email: "البريد الإلكتروني", emailHint: "سنرسل رابط Teams إلى هذا العنوان.",
     topics: "في أي موضوع تحتاج إلى المساعدة؟", topicsHint: "يمكنك اختيار أكثر من خيار.",
     topicLabels: ["النماذج والطلبات", "خدمات الجهات الرسمية", "السكن", "العمل والتعليم", "الأطفال والشباب والأسرة", "الهوايات ووقت الفراغ", "الاندماج وتعلم اللغة الفنلندية", "موضوع آخر"],
     language: "بأي لغة تريد الاستشارة؟", languageLabels: ["الفنلندية", "الإنجليزية", "الصومالية", "العربية"],
@@ -92,11 +101,14 @@ export const advice = {
 export function adviceFields(lang) {
   const t = advice[lang];
   return [
+    { name: "tapa", report: "Neuvontatapa", type: "radio", label: t.way, options: zip(wayValues, t.wayLabels).map((o, i) => ({ ...o, detail: t.wayDetails[i] })), required: true },
     { name: "aiheet", report: "Aiheet", type: "checkbox", label: t.topics, hint: t.topicsHint, options: zip(topicValues, t.topicLabels), required: true },
     { name: "kieli", report: "Neuvontakieli", type: "radio", label: t.language, options: zip(languageValues, t.languageLabels), required: true, compact: true },
     { name: "paivat", report: "Sopivat päivät", type: "checkbox", label: t.days, options: zip(dayValues, t.dayLabels), compact: true },
     { name: "nimi", report: "Nimi", type: "text", label: t.personName, hint: t.nameHint, required: true, max: 80, autoComplete: "given-name" },
-    { name: "yhteys", report: "Yhteystieto", type: "text", label: t.contact, required: true, max: 120 },
+    { name: "yhteys", report: "Yhteystieto", type: "text", label: t.contact, required: true, max: 120, when: { name: "tapa", value: "Paikan päällä" } },
+    { name: "puhelin", report: "Puhelin", type: "tel", label: t.phone, required: true, max: 30, autoComplete: "tel", when: { name: "tapa", value: "Puhelimella" } },
+    { name: "sahkoposti", report: "Sähköposti", type: "email", label: t.email, hint: t.emailHint, required: true, max: 120, autoComplete: "email", when: { name: "tapa", value: "Teams" } },
     { name: "viesti", report: "Lisätiedot", type: "textarea", label: t.message, hint: t.messageHint, max: 600 },
     { name: "suostumus", report: "Suostumus", type: "consent", label: t.consent, required: true },
   ];
