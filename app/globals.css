@@ -146,10 +146,14 @@ aside > h2:first-child {margin-top:0;}
 
 /* Meistä: sama mittakaava kuin etusivulla. */
 .about h2 {font-size:28px;}
+.about-title {display:flex;align-items:center;gap:12px;}
+.about-title svg {width:46px;height:46px;flex:none;fill:none;stroke:var(--blue);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;}
+.about-title .accent {stroke:var(--accent);}
+.about-hero .about-title svg {width:58px;height:58px;padding:7px;background:#fff;border-radius:50%;}
 .about-hero .hero-copy {padding-block:28px;}
 .about-hero h1 {font-size:clamp(28px,2.7vw,36px);}
-.about-hero h2 {font-size:20px;margin-top:20px;}
-.about-hero .hero-copy p {font-size:18px;line-height:1.5;margin-top:4px;max-width:30em;}
+.about-hero h2 {font-size:26px;margin-top:20px;}
+.about-hero .hero-copy p {font-size:18px;line-height:1.5;margin-top:10px;max-width:30em;}
 .about-hero .hero-photo img {height:clamp(240px,26vw,340px);object-position:50% 70%;}
 .about-hero .hero-photo {display:grid;}
 .about-core {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,3vw,44px);padding-block:44px 52px;}

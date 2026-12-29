@@ -4,13 +4,21 @@ const Art = ({ name, alt, width, height, eager }) => (
   <img src={`/images/meista-${name}.webp`} srcSet={`/images/meista-${name}-800.webp 800w, /images/meista-${name}.webp ${width}w`} sizes={eager ? "(max-width: 820px) 100vw, 55vw" : "(max-width: 820px) 130px, 380px"} width={width} height={height} alt={alt} loading={eager ? "eager" : "lazy"} />
 );
 
+// Otsikoiden kuvakkeet: visio = silmä, missio = maalitaulu, arvot = sydän. Koristeita, joten ruudunlukija ohittaa ne.
+const icons = {
+  visio: <><path d="M4 24C9 14 16 9 24 9s15 5 20 15c-5 10-12 15-20 15S9 34 4 24Z" /><circle className="accent" cx="24" cy="24" r="6.5" /></>,
+  missio: <><path d="M39 17.5A17.5 17.5 0 1 1 29.500 8" /><path d="M31.500 22.500A8 8 0 1 1 24.500 17.500" /><path className="accent" d="M23.500 25.500 40 9M34 6v8h8" /></>,
+  arvot: <><path d="M24 41C13 33 5 26 5 17.500A9.500 9.500 0 0 1 24 14a9.500 9.500 0 0 1 19 3.500C43 26 35 33 24 41Z" /><path className="accent" d="M16 23.500l6 6 10-10.500" /></>,
+};
+const Title = ({ icon, children }) => <h2 className="about-title"><svg viewBox="0 0 48 48" aria-hidden="true">{icons[icon]}</svg>{children}</h2>;
+
 export default function AboutPage({ title }) {
   return (
     <div className="about">
       <section className="hero about-hero">
         <div className="hero-copy">
           <h1>{title}</h1>
-          <h2>Visio</h2>
+          <Title icon="visio">Visio</Title>
           <p>Visiomme on hyvinvoivat perheet ja nuoret sekä yhteisöllinen Vantaa, jossa jokainen tuntee kuuluvansa yhteisöön ja tulee kohdatuksi yhdenvertaisesti.</p>
         </div>
         <div className="hero-photo"><Art name="visio" eager width={2000} height={997} alt="Paperikuvitus: eri-ikäiset ihmiset syövät yhdessä pitkän pöydän ääressä kerrostalopihalla." /></div>
@@ -18,7 +26,7 @@ export default function AboutPage({ title }) {
 
       <div className="wrap about-core">
         <section>
-          <h2>Missio</h2>
+          <Title icon="missio">Missio</Title>
           <div>
             <div className="about-card">
               <Art name="missio" width={1448} height={1090} alt="Paperikuvitus: ihmiset kulkevat yhdessä sisään suuresta avoimesta ovesta." />
@@ -27,7 +35,7 @@ export default function AboutPage({ title }) {
           </div>
         </section>
         <section>
-          <h2>Arvot</h2>
+          <Title icon="arvot">Arvot</Title>
           <div className="about-values">
             <div className="about-card">
               <Art name="yhteisolahtoisyys" width={1448} height={1090} alt="Paperikuvitus: joukko ihmisiä tekee yhdessä suurta tilkkupeittoa." />
