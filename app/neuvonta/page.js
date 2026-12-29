@@ -1,3 +1,3 @@
-import AdvicePage, { adviceMetadata } from "./AdvicePage";
-export const metadata = adviceMetadata("fi");
-export default function Page() { return <AdvicePage lang="fi" />; }
+import View, { viewMeta } from "../views";
+export const metadata = viewMeta("fi", "/neuvonta");
+export default function Page() { return <View path="/neuvonta" />; }
