@@ -1,25 +1,21 @@
 import { forms, validate, toText } from "../../lib/forms";
 
-// Lomakkeet lähetetään yhdistyksen omaan Microsoft 365 -postilaatikkoon. Sivusto ei tallenna tietoja.
-// Vercelin ympäristömuuttujat: MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET ja MS_MAILBOX.
+// Lomakkeet lähetetään Resend-palvelun kautta osoitteeseen info@vantaayhdessary.fi. Sivusto ei tallenna tietoja.
+// Vercelin ympäristömuuttuja RESEND_API_KEY. Ilman sitä lomake avautuu kävijän omaan sähköpostiin.
+// Kun oma verkkotunnus on vahvistettu Resendissä, aseta lisäksi FORM_FROM.
+const TO = "info@vantaayhdessary.fi";
+const FROM = process.env.FORM_FROM || "Kotisivun lomake <onboarding@resend.dev>";
 const reply = (status, state) => Response.json({ state }, { status, headers: { "Cache-Control": "no-store" } });
 
-async function sendMail(subject, text) {
-  const { MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, MS_MAILBOX } = process.env;
-  const signal = AbortSignal.timeout(10000);
-  const auth = await fetch(`https://login.microsoftonline.com/${MS_TENANT_ID}/oauth2/v2.0/token`, {
-    method: "POST", signal,
-    body: new URLSearchParams({ client_id: MS_CLIENT_ID, client_secret: MS_CLIENT_SECRET, scope: "https://graph.microsoft.com/.default", grant_type: "client_credentials" }),
+async function sendMail(subject, text, replyTo) {
+  const sent = await fetch("https://api.resend.com/emails", {
+    method: "POST", signal: AbortSignal.timeout(10000),
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: FROM, to: [TO], subject, text, ...(replyTo && { reply_to: replyTo }) }),
   });
-  if (!auth.ok) throw new Error(`token ${auth.status}`);
-  const { access_token } = await auth.json();
-  const sent = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(MS_MAILBOX)}/sendMail`, {
-    method: "POST", signal,
-    headers: { Authorization: `Bearer ${access_token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ message: { subject, body: { contentType: "Text", content: text }, toRecipients: [{ emailAddress: { address: MS_MAILBOX } }] }, saveToSentItems: false }),
-  });
-  if (!sent.ok) throw new Error(`sendMail ${sent.status}`);
+  if (!sent.ok) throw new Error(`Resend ${sent.status}`);
 }
+const isEmail = (value) => typeof value === "string" && /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(value);
 
 export async function POST(request) {
   const origin = request.headers.get("origin");
@@ -39,10 +35,9 @@ export async function POST(request) {
   const { clean, errors } = validate(form.fields, body.values);
   if (errors.length) return reply(422, "invalid");
 
-  const ready = ["MS_TENANT_ID", "MS_CLIENT_ID", "MS_CLIENT_SECRET", "MS_MAILBOX"].every((key) => process.env[key]);
-  if (!ready) return reply(503, "email");
+  if (!process.env.RESEND_API_KEY) return reply(503, "email");
   try {
-    await sendMail(form.subject, toText(form.fields, clean));
+    await sendMail(form.subject, toText(form.fields, clean), [clean.sahkoposti, clean.yhteys, clean.vastaus].find(isEmail));
     return reply(200, "sent");
   } catch (error) {
     // Lokiin vain virheen tyyppi, ei lomakkeen sisältöä.
