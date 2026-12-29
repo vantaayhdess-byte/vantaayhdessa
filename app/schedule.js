@@ -6,6 +6,7 @@ export const week = [
     { time: "17–20", title: "Tyttöjen vapaa-ajan kerho, 13–17 v", place: "Myyrmäen nuorisotalo", note: "Kuukauden ensimmäinen maanantai" },
   ] },
   { day: "Tiistai", items: [
+    { time: "10–14", title: "Neuvonta ja ohjaus", place: KESKUS, href: "/neuvonta" },
     { time: "11–14", title: "Yhteinen pöytä, ruokajakelu", place: KESKUS },
     { time: "17–20", title: "Poikien kerho, 10–15 v", place: KESKUS },
   ] },

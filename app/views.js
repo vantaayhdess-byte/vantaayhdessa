@@ -63,7 +63,7 @@ function Front({ lang }) {
   );
 }
 
-const activityImages = ["keskus", "nuorisotyo", "harrastukset"];
+const activityImages = ["keskus", "nuorisotyo", "harrastukset", "leirit"];
 function Activities({ lang }) {
   const t = texts[lang].activities;
   return (
