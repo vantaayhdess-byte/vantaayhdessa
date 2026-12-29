@@ -1,0 +1,123 @@
+// Aikataulujen, julkaisujen, kuvien ja lomakkeiden käännökset. Avain on suomenkielinen teksti tai julkaisun tunnus.
+// Jos käännös puuttuu, sivu näyttää suomenkielisen tekstin.
+const order = ["en", "so", "ar"];
+const pick = (row, lang) => row?.[order.indexOf(lang)];
+
+const phrases = {
+  "Maanantai": ["Monday", "Isniin", "الاثنين"], "Tiistai": ["Tuesday", "Talaado", "الثلاثاء"], "Keskiviikko": ["Wednesday", "Arbaco", "الأربعاء"], "Torstai": ["Thursday", "Khamiis", "الخميس"], "Perjantai–sunnuntai": ["Friday–Sunday", "Jimce–Axad", "من الجمعة إلى الأحد"],
+  "Tyttöjen vapaa-ajan kerho, 13–17 v": ["Girls’ free-time club, ages 13–17", "Naadiga gabdhaha, 13–17 jir", "نادي الفتيات، من 13 إلى 17 سنة"],
+  "Kuukauden ensimmäinen maanantai": ["First Monday of the month", "Isniinta ugu horreysa bisha", "أول يوم اثنين من كل شهر"],
+  "Yhteinen pöytä, ruokajakelu": ["Yhteinen pöytä, food distribution", "Yhteinen pöytä, qaybinta cuntada", "Yhteinen pöytä، توزيع الطعام"],
+  "Poikien kerho, 10–15 v": ["Boys’ club, ages 10–15", "Naadiga wiilasha, 10–15 jir", "نادي الأولاد، من 10 إلى 15 سنة"],
+  "Nuorten aikuisten illat": ["Evenings for young adults", "Fiidka dhallinyarada waaweyn", "أمسيات الشباب البالغين"],
+  "Kohtaamiskeskus auki": ["Meeting centre open", "Xarunta kulanka waa furan tahay", "مركز اللقاء مفتوح"],
+  "Tyttöjen kerho, 10–13 v": ["Girls’ club, ages 10–13", "Naadiga gabdhaha, 10–13 jir", "نادي الفتيات، من 10 إلى 13 سنة"],
+  "Liikuntavuorot viidessä koulussa": ["Sports sessions at five schools", "Ciyaaro shan dugsi ah", "أوقات رياضة في خمس مدارس"],
+  "Katso ajat kouluittain": ["See the times for each school", "Eeg wakhtiga dugsi kasta", "شاهد أوقات كل مدرسة"],
+  "Toimintakeskus, Myyräncolo 2. krs": ["Community centre, Myyräncolo, 2nd floor", "Xarunta ururka, Myyräncolo, dabaqa labaad", "مركز الجمعية، Myyräncolo، الطابق الثاني"],
+  "Myyrmäen nuorisotalo": ["Myyrmäki youth centre (Myyrmäen nuorisotalo)", "Xarunta dhallinyarada ee Myyrmäki (Myyrmäen nuorisotalo)", "مركز شباب Myyrmäki (\u2066Myyrmäen nuorisotalo\u2069)"],
+  "Myyrmäen asukastila": ["Myyrmäki residents’ space (Myyrmäen asukastila)", "Goobta dadka deegaanka ee Myyrmäki (Myyrmäen asukastila)", "مقر سكان Myyrmäki (\u2066Myyrmäen asukastila\u2069)"],
+  // Kuvien aiheet ja otsikot
+  "Lapset ja perheet": ["Children and families", "Carruurta iyo qoysaska", "الأطفال والأسر"], "Liikunta": ["Sports", "Ciyaaraha", "الرياضة"], "Kohtaamiset": ["Meetings", "Kulamo", "لقاءات"], "Nuorisotyö": ["Youth work", "Shaqada dhallinyarada", "العمل مع الشباب"],
+  "Yhteisellä retkellä": ["On a trip together", "Safar wadajir ah", "في رحلة معًا"], "Yhdessä vapaa-ajalla": ["Free time together", "Wakhtiga firaaqada oo wadajir ah", "وقت الفراغ معًا"], "Liikkumisen iloa": ["The joy of moving", "Farxadda jimicsiga", "متعة الحركة"], "Kohtaamisia arjessa": ["Everyday meetings", "Kulamo maalmeed", "لقاءات يومية"], "Läsnä nuorten arjessa": ["There for young people", "La joogista dhallinyarada", "إلى جانب الشباب"], "Yhteinen kesäpäivä": ["A summer day together", "Maalin xagaa oo wadajir ah", "يوم صيفي معًا"], "Hetki yhdessä": ["A moment together", "Daqiiqad wadajir ah", "لحظة معًا"], "Yhteistä tekemistä": ["Doing things together", "Hawl wadajir ah", "أنشطة مشتركة"], "Yhteisen pöydän äärellä": ["Around a shared table", "Miiska wadajirka ah", "حول مائدة واحدة"], "Leikkiä ja liikuntaa": ["Play and sports", "Ciyaar iyo jimicsi", "لعب ورياضة"], "Mukana kaupungilla": ["Out in the city", "Magaalada dhexdeeda", "في المدينة"], "Tilaa jokaiselle": ["Room for everyone", "Qof walba meel ayuu leeyahay", "مكان للجميع"], "Yhteinen kokoontuminen": ["A gathering", "Isu imaatin", "تجمّع"], "Yhdessä iltakävelyllä": ["An evening walk together", "Socod habeen oo wadajir ah", "نزهة مسائية معًا"], "Harrastamisen iloa": ["The joy of hobbies", "Farxadda hiwaayadda", "متعة الهوايات"], "Yhteinen hetki nuotiolla": ["Around the campfire", "Dabka agtiisa", "حول نار المخيم"], "Perheiden yhteinen päivä": ["A family day", "Maalinta qoysaska", "يوم الأسر"], "Jalkapalloa yhdessä seuraten": ["Watching football together", "Daawashada kubbadda cagta", "مشاهدة كرة القدم معًا"], "Nuorten toiminnan esite — arkisto": ["Old flyer for youth activities (archive)", "Warqad hore oo hawlaha dhallinyarada ah (kayd)", "نشرة قديمة لأنشطة الشباب (أرشيف)"], "Pelikentän laidalla": ["By the football pitch", "Garoonka agtiisa", "على جانب الملعب"], "Kohtaamisia katoksen alla": ["Meeting under the canopy", "Kulan teendhada hoosteeda", "لقاء تحت المظلة"], "Meidän yhteisömme": ["Our community", "Bulshadeenna", "مجتمعنا"], "Nuorisotyö lähellä arkea": ["Youth work close to everyday life", "Shaqada dhallinyarada ee nolol maalmeedka", "عمل قريب من حياة الشباب"],
+  "Kesäisiä kohtaamisia": ["Summer meetings", "Kulamo xagaa", "لقاءات صيفية"], "Lyhyt video yhteisestä hetkestä tapahtumakatoksen alla.": ["A short video of a moment together under the event canopy.", "Muuqaal gaaban oo kulan ka mid ah oo teendhada hoosteeda ah.", "فيديو قصير للحظة مشتركة تحت مظلة الفعالية."], "Palloilua liikuntasalissa": ["Ball games in the sports hall", "Kubbad lagu ciyaaro hoolka", "ألعاب كرة في الصالة الرياضية"], "Yhteistä palloilua ja liikuntaa sisätilassa.": ["Ball games and sports together indoors.", "Kubbad iyo jimicsi gudaha ah.", "ألعاب كرة ورياضة داخل الصالة."],
+};
+const days = { ma: ["Mon", "Isn", "الاثنين"], ti: ["Tue", "Tal", "الثلاثاء"], ke: ["Wed", "Arb", "الأربعاء"], to: ["Thu", "Kha", "الخميس"], pe: ["Fri", "Jim", "الجمعة"], la: ["Sat", "Sab", "السبت"], su: ["Sun", "Axa", "الأحد"] };
+
+// Pitää numerovälin oikeassa järjestyksessä arabiankielisen tekstin sisällä.
+const isolate = (lang, s) => (lang === "ar" && s ? `\u2066${s}\u2069` : s);
+const clock = (lang, s) => (lang === "fi" ? s : s.replace(/(\d+)(?:\.(\d\d))?/g, (_, h, m) => `${h}:${m || "00"}`));
+export const time = (lang, s) => isolate(lang, clock(lang, s));
+export const tr = (lang, s) => (lang === "fi" ? s : pick(phrases[s.replace(/\u00a0/g, " ")], lang) || s);
+// "pe–su 20–22" → "Fri–Sun 20:00–22:00"
+export function slot(lang, s) {
+  if (lang === "fi") return s;
+  const [day, hours] = s.split(" ");
+  return `${day.split("–").map((d) => pick(days[d], lang) || d).join(lang === "ar" ? " إلى " : "–")} ${time(lang, hours)}`;
+}
+
+const posts = {
+  "17918836740481244": [
+    ["The meeting centre is open at Christmas too", "Meeting centre Wed–Sun 17:00–21:00. On Tuesdays advice 10:00–14:00 and Yhteinen pöytä food distribution 11:00–14:00. Community centre, Myyräncolo, 2nd floor. Free and open to everyone."],
+    ["Xarunta kulanka waa furan tahay xitaa Kirismaska", "Xarunta kulanka Arbaco–Axad 17:00–21:00. Talaadada: talo 10:00–14:00 iyo qaybinta cuntada ee Yhteinen pöytä 11:00–14:00. Xarunta ururka, Myyräncolo, dabaqa labaad. Waa bilaash, qof walbana waa u furan tahay."],
+    ["مركز اللقاء مفتوح في عيد الميلاد أيضًا", "مركز اللقاء من الأربعاء إلى الأحد من 17:00 إلى 21:00. يوم الثلاثاء: الاستشارة من 10:00 إلى 14:00 وتوزيع الطعام (Yhteinen pöytä) من 11:00 إلى 14:00. مركز الجمعية، Myyräncolo، الطابق الثاني. مجاني ومفتوح للجميع."],
+  ],
+  "17879058114639377": [
+    ["Thank you for our year 2026 together!", "Warm thanks to children, young people, families, volunteers and partners. We wish you a peaceful end of the year and a happy new year!"],
+    ["Waad ku mahadsan tihiin sannadka 2026 ee aan wada qaadannay!", "Mahad diirran waxaan u celinaynaa carruurta, dhallinyarada, qoysaska, mutadawiciinta iyo cidda aan la shaqayno. Sannad wanaagsan!"],
+    ["شكرًا لكم على عام 2026 الذي قضيناه معًا!", "شكرًا من القلب للأطفال والشباب والأسر والمتطوعين والشركاء. نتمنى لكم نهاية عام هادئة وسنة جديدة سعيدة!"],
+  ],
+  "17974415301197441": [
+    ["Weekly programme 2027: come and join!", "Girls’ club, ages 13–17: first Monday of the month 17:00–20:00. Boys’ club, ages 10–15: Tue 17:00–20:00. Advice Tue 10:00–14:00 and food distribution 11:00–14:00. Meeting centre Wed–Sun 17:00–21:00. Evenings for young adults Wed 17:00–19:00. Girls’ club, ages 10–13: Thu 17:00–19:00."],
+    ["Barnaamijka toddobaadka 2027: kaalay oo ka qayb qaado!", "Naadiga gabdhaha 13–17 jir: Isniinta ugu horreysa bisha 17:00–20:00. Naadiga wiilasha 10–15 jir: Talaado 17:00–20:00. Talo: Talaado 10:00–14:00, qaybinta cuntada 11:00–14:00. Xarunta kulanka: Arbaco–Axad 17:00–21:00. Fiidka dhallinyarada waaweyn: Arbaco 17:00–19:00. Naadiga gabdhaha 10–13 jir: Khamiis 17:00–19:00."],
+    ["البرنامج الأسبوعي 2027: تعالوا وشاركوا!", "نادي الفتيات (من 13 إلى 17 سنة): أول اثنين من الشهر من 17:00 إلى 20:00. نادي الأولاد (من 10 إلى 15 سنة): الثلاثاء من 17:00 إلى 20:00. الاستشارة: الثلاثاء من 10:00 إلى 14:00، وتوزيع الطعام من 11:00 إلى 14:00. مركز اللقاء: من الأربعاء إلى الأحد من 17:00 إلى 21:00. أمسيات الشباب البالغين: الأربعاء من 17:00 إلى 19:00. نادي الفتيات (من 10 إلى 13 سنة): الخميس من 17:00 إلى 19:00."],
+  ],
+  "18000419381844110": [
+    ["Activities during the Christmas holidays", "A film trip, Hoplop, SuperPark, a FIFA tournament, and time together with food. Places are limited. Please ask the association about taking part and the permission form."],
+    ["Hawlaha fasaxa Kirismaska", "Safar filim, Hoplop, SuperPark, tartan FIFA, iyo isu imaatin cunto leh. Meeluhu way xaddidan yihiin. Ururka weydii ka qaybgalka iyo warqadda oggolaanshaha."],
+    ["أنشطة عطلة عيد الميلاد", "رحلة إلى السينما وHoplop وSuperPark وبطولة FIFA ولقاء مع طعام. الأماكن محدودة. اسأل الجمعية عن المشاركة واستمارة الإذن."],
+  ],
+  "18117355796223379": [
+    ["Sports sessions 2027", "Free sports for children and young people: Pähkinärinne Fri–Sun 20:00–22:00; Länsimäki Wed 20:30–22:00, Sat 15:00–18:00, Sun 18:00–19:00; Lehtikuusi Fri 21:00–22:00, Sat 18:00–19:00, Sun 19:00–21:00; Kilteri Fri 19:30–21:30, Sun 18:00–20:00; Rajakylä Fri 17:00–18:00."],
+    ["Wakhtiyada ciyaaraha 2027", "Ciyaaro bilaash ah oo carruurta iyo dhallinyarada: Pähkinärinne Jimce–Axad 20:00–22:00; Länsimäki Arbaco 20:30–22:00, Sabti 15:00–18:00, Axad 18:00–19:00; Lehtikuusi Jimce 21:00–22:00, Sabti 18:00–19:00, Axad 19:00–21:00; Kilteri Jimce 19:30–21:30, Axad 18:00–20:00; Rajakylä Jimce 17:00–18:00."],
+    ["أوقات الرياضة 2027", "رياضة مجانية للأطفال والشباب في خمس مدارس. تجد جميع الأوقات في صفحة أوقات الرياضة."],
+  ],
+};
+export function post(lang, p) {
+  const t = pick(posts[p.id], lang);
+  return t ? { ...p, title: t[0], summary: t[1] } : { ...p, untranslated: lang !== "fi" };
+}
+
+// Lomakkeet: [otsikko, ohje, vaihtoehdot, vaihtoehtojen selitteet]. Vastaukset lähtevät yhdistykselle suomeksi.
+const yesNo = { en: ["Yes", "No"], so: ["Haa", "Maya"], ar: ["نعم", "لا"] };
+const fields = {
+  en: {
+    toiminta: ["Which activities is your feedback about?", "You can choose more than one.", ["Meeting centre", "Advice", "Sports for children and young people", "Sports for adults", "Girls’ clubs", "Boys’ club", "Evenings for young adults", "Camps, trips and events", "Food distribution", "Website and communication"]],
+    arvio: ["How was your experience?", , ["Very good", "Good", "Neither good nor bad", "Bad", "Very bad"]],
+    tervetullut: ["Did you feel welcome?", , ["Yes", "Partly", "No"]],
+    loysi: ["How did you find our activities?", , ["Friend or family", "School", "Youth centre", "Instagram", "Facebook", "Website", "Google", "Poster or leaflet"]],
+    viesti: ["What was good and what could we do better?", "Do not write anyone’s name or other personal information."],
+    vastaus: ["Would you like an answer? Write your email or phone number (optional)", "Leave this empty if you want to stay anonymous."],
+    laji: ["What kind of member would you like to be?", , ["Full member", "Supporting member"], ["A person. You have one vote at the association’s meetings.", "A person or an organisation. You can attend and speak at meetings, but you cannot vote."]],
+    etunimet: ["First names"], sukunimi: ["Last name"], kotikunta: ["Municipality where you live"], puhelin: ["Phone"], sahkoposti: ["Email", "We send meeting invitations by email."],
+    tiedotekieli: ["Which language would you like for our messages? (optional)", , ["Finnish", "English", "Somali", "Arabic"]],
+    yhteiso: ["Name and business ID of the organisation", "Fill this in only if an organisation applies as a supporting member. Then write the contact person’s name in the name fields."],
+    ika: ["Are you 18 or older?", , yesNo.en], huoltaja: ["Name and phone number of your parent or guardian", "We ask your guardian for consent before we accept the membership."],
+    tarkoitus: ["I accept the purpose of the association: supporting the integration of immigrants, preserving their own culture and language, and cooperation between cultures (rules, section 2)."],
+    maksu: ["I understand that the membership fee is €10 a year and that I will get payment instructions when the board has approved my application."],
+  },
+  so: {
+    toiminta: ["Hawshee ayaad ra’yi ka dhiibanaysaa?", "Waad dooran kartaa wax ka badan hal.", ["Xarunta kulanka", "Talada", "Ciyaaraha carruurta iyo dhallinyarada", "Ciyaaraha dadka waaweyn", "Naadiyada gabdhaha", "Naadiga wiilasha", "Fiidka dhallinyarada waaweyn", "Xeryaha, safarrada iyo munaasabadaha", "Qaybinta cuntada", "Bogga internetka iyo wargelinta"]],
+    arvio: ["Sidee ayay kula ahayd?", , ["Aad u fiican", "Fiican", "Dhexdhexaad", "Xun", "Aad u xun"]],
+    tervetullut: ["Ma dareentay in lagu soo dhaweeyay?", , ["Haa", "Qayb ahaan", "Maya"]],
+    loysi: ["Sidee ayaad hawlaheenna ku heshay?", , ["Saaxiib ama qoys", "Dugsiga", "Xarunta dhallinyarada", "Instagram", "Facebook", "Bogga internetka", "Google", "Boosteer ama warqad"]],
+    viesti: ["Maxaa fiicnaa, maxaase aan hagaajin karnaa?", "Ha qorin magaca qof ama xog kale oo shakhsi ah."],
+    vastaus: ["Ma rabtaa jawaab? Qor iimaylkaaga ama lambarkaaga (ikhtiyaari)", "Bannaan uga tag haddii aadan rabin in magacaaga la ogaado."],
+    laji: ["Xubin noocee ah ayaad rabtaa in aad noqoto?", , ["Xubin buuxda", "Xubin taageere ah"], ["Qof. Waxaad shirarka ururka ku leedahay hal cod.", "Qof ama urur. Shirarka waad ka qayb geli kartaa waadna ka hadli kartaa, laakiin ma codayn kartid."]],
+    etunimet: ["Magacyada hore"], sukunimi: ["Magaca dambe"], kotikunta: ["Degmada aad deggan tahay"], puhelin: ["Taleefan"], sahkoposti: ["Iimayl", "Casuumaadda shirarka waxaan ku soo dirnaa iimayl."],
+    tiedotekieli: ["Luqaddee ayaad rabtaa in aan kuugu soo qorno? (ikhtiyaari)", , ["Finnish", "Ingiriis", "Soomaali", "Carabi"]],
+    yhteiso: ["Magaca ururka iyo lambarkiisa (Y-tunnus)", "Buuxi oo keliya haddii urur codsanayo xubin taageere ah. Markaas goobaha magaca ku qor magaca qofka lala xiriirayo."],
+    ika: ["Ma buuxisay 18 sano?", , yesNo.so], huoltaja: ["Magaca iyo taleefanka waalidka ama mas’uulka", "Waalidka ayaan oggolaansho weydiinnaa ka hor inta aan xubinnimada la aqbalin."],
+    tarkoitus: ["Waan aqbalayaa ujeeddada ururka: taageeridda la qabsiga soo galootiga, ilaalinta dhaqankooda iyo luqaddooda, iyo wada shaqaynta dhaqamada (xeerka, qodobka 2)."],
+    maksu: ["Waan fahamsanahay in khidmadda xubinnimadu tahay 10 € sannadkii, tilmaamaha lacag bixintana aan helayo marka guddigu codsigayga ansixiyo."],
+  },
+  ar: {
+    toiminta: ["عن أي نشاط تريد إعطاء رأيك؟", "يمكنك اختيار أكثر من خيار.", ["مركز اللقاء", "الاستشارة", "رياضة الأطفال والشباب", "رياضة الكبار", "نوادي الفتيات", "نادي الأولاد", "أمسيات الشباب البالغين", "المخيمات والرحلات والفعاليات", "توزيع الطعام", "الموقع والتواصل"]],
+    arvio: ["كيف كانت تجربتك؟", , ["جيدة جدًا", "جيدة", "لا جيدة ولا سيئة", "سيئة", "سيئة جدًا"]],
+    tervetullut: ["هل شعرت بالترحيب؟", , ["نعم", "إلى حد ما", "لا"]],
+    loysi: ["كيف عرفت بأنشطتنا؟", , ["صديق أو الأسرة", "المدرسة", "مركز الشباب", "إنستغرام", "فيسبوك", "الموقع", "Google", "ملصق أو نشرة"]],
+    viesti: ["ما الذي كان جيدًا وما الذي يمكننا تحسينه؟", "لا تكتب اسم أي شخص أو معلومات شخصية أخرى."],
+    vastaus: ["هل تريد ردًا؟ اكتب بريدك الإلكتروني أو رقم هاتفك (اختياري)", "اتركه فارغًا إذا أردت عدم ذكر هويتك."],
+    laji: ["أي نوع من العضوية تريد؟", , ["عضو كامل", "عضو داعم"], ["شخص. لديك صوت واحد في اجتماعات الجمعية.", "شخص أو مؤسسة. يمكنك حضور الاجتماعات والتحدث فيها، لكن لا يمكنك التصويت."]],
+    etunimet: ["الأسماء الأولى"], sukunimi: ["اسم العائلة"], kotikunta: ["البلدية التي تسكن فيها"], puhelin: ["الهاتف"], sahkoposti: ["البريد الإلكتروني", "نرسل دعوات الاجتماعات بالبريد الإلكتروني."],
+    tiedotekieli: ["بأي لغة تريد رسائلنا؟ (اختياري)", , ["الفنلندية", "الإنجليزية", "الصومالية", "العربية"]],
+    yhteiso: ["اسم المؤسسة ورقم تسجيلها (Y-tunnus)", "املأ هذا فقط إذا كانت مؤسسة تطلب عضوية داعمة، واكتب عندئذ اسم شخص الاتصال في خانات الاسم."],
+    ika: ["هل بلغت 18 سنة؟", , yesNo.ar], huoltaja: ["اسم ولي الأمر ورقم هاتفه", "نطلب موافقة ولي الأمر قبل قبول العضوية."],
+    tarkoitus: ["أقبل هدف الجمعية: دعم اندماج المهاجرين والحفاظ على ثقافتهم ولغتهم والتعاون بين الثقافات (النظام الأساسي، المادة 2)."],
+    maksu: ["أفهم أن رسوم العضوية 10 € في السنة، وأنني سأتلقى تعليمات الدفع بعد موافقة مجلس الإدارة على طلبي."],
+  },
+};
+export const translateFields = (lang, list) => (lang === "fi" ? list : list.map((f) => {
+  const [label, hint, options, details] = fields[lang][f.name];
+  return { ...f, label, hint, ...(f.options && { options: f.options.map((o, i) => ({ ...o, label: options[i], ...(o.detail && { detail: details[i] }) })) }) };
+}));

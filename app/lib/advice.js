@@ -1,5 +1,5 @@
 // Neuvonnan tekstit neljällä palvelukielellä.
-export const languages = ["fi", "en", "so", "ar"];
+export { languages } from "./i18n";
 
 const topicValues = ["Lomakkeet ja hakemukset", "Viranomaisten palvelut", "Asuminen", "Työ ja koulutus", "Lapset, nuoret ja perhe", "Harrastukset ja vapaa-aika", "Kotoutuminen ja suomen kieli", "Jokin muu"];
 const languageValues = ["suomi", "englanti", "somali", "arabia"];
@@ -9,6 +9,7 @@ const zip = (values, labels) => values.map((value, i) => ({ value, label: labels
 
 export const advice = {
   fi: {
+    sent: "Kiitos! Otamme sinuun yhteyttä ja sovimme ajan.",
     name: "Suomi", question: "Kaipaatko neuvontaa?", short: "Saat apua arjen asioihin omalla kielelläsi.", link: "Pyydä neuvontaa",
     title: "Kaipaatko neuvontaa?",
     intro: "Autamme arjen asioissa, kotoutumisessa ja palveluiden löytämisessä. Neuvonta on maksutonta ja kaikille avointa.",
@@ -26,11 +27,12 @@ export const advice = {
     personName: "Nimi", nameHint: "Etunimi riittää.",
     contact: "Puhelinnumero tai sähköposti",
     message: "Kerro lyhyesti lisää (vapaaehtoinen)", messageHint: "Älä kirjoita henkilötunnusta, terveystietoja tai pankkitietoja. Voit kertoa niistä tapaamisessa.",
-    consent: "Annan luvan käsitellä näitä tietoja neuvonnan järjestämistä varten.", privacy: "Lue tietosuojaseloste",
+    consent: "Annan luvan käsitellä näitä tietoja neuvonnan järjestämistä varten.",
     submit: "Lähetä neuvontapyyntö",
     emergency: "Jos olet välittömässä vaarassa, soita 112.",
   },
   en: {
+    sent: "Thank you! We will contact you and agree on a time.",
     name: "English", question: "Do you need advice?", short: "Get help with everyday matters in your own language.", link: "Ask for advice",
     title: "Do you need advice?",
     intro: "We help with everyday matters, settling in Finland and finding the right services. Advice is free and open to everyone.",
@@ -48,11 +50,12 @@ export const advice = {
     personName: "Name", nameHint: "Your first name is enough.",
     contact: "Phone number or email",
     message: "Tell us a little more (optional)", messageHint: "Do not write your personal identity code, health details or bank details. You can tell us about them when we meet.",
-    consent: "I allow you to use this information to arrange advice for me.", privacy: "Read the privacy notice (in Finnish)",
+    consent: "I allow you to use this information to arrange advice for me.",
     submit: "Send advice request",
     emergency: "If you are in immediate danger, call 112.",
   },
   so: {
+    sent: "Mahadsanid! Waan kula soo xiriiri doonnaa si aan ballan u qabsanno.",
     name: "Soomaali", question: "Ma u baahan tahay talo?", short: "Waxaad caawimaad ku helaysaa luqaddaada.", link: "Codso talo",
     title: "Ma u baahan tahay talo?",
     intro: "Waxaan kaa caawinnaa arrimaha nolol maalmeedka, la qabsiga Finland iyo helidda adeegyada. Taladu waa bilaash, qof walbana waa u furan tahay.",
@@ -70,11 +73,12 @@ export const advice = {
     personName: "Magaca", nameHint: "Magaca koowaad ayaa ku filan.",
     contact: "Lambarka taleefanka ama iimaylka",
     message: "Wax yar nooga sheeg (ikhtiyaari)", messageHint: "Ha qorin lambarka aqoonsiga, xogta caafimaadka ama xogta bangiga. Waxaad noogu sheegi kartaa marka aan kulanno.",
-    consent: "Waan oggolahay in xogtan loo isticmaalo si talo la iigu diyaariyo.", privacy: "Akhri ogeysiiska xogta (af Finnish)",
+    consent: "Waan oggolahay in xogtan loo isticmaalo si talo la iigu diyaariyo.",
     submit: "Dir codsiga talada",
     emergency: "Haddii aad khatar degdeg ah ku jirto, wac 112.",
   },
   ar: {
+    sent: "شكرًا لك! سنتواصل معك ونتفق على موعد.",
     name: "العربية", question: "هل تحتاج إلى استشارة؟", short: "احصل على المساعدة في أمور الحياة اليومية بلغتك.", link: "اطلب استشارة",
     title: "هل تحتاج إلى استشارة؟",
     intro: "نساعدك في أمور الحياة اليومية والاندماج في فنلندا والوصول إلى الخدمات المناسبة. الاستشارة مجانية ومفتوحة للجميع.",
@@ -92,7 +96,7 @@ export const advice = {
     personName: "الاسم", nameHint: "يكفي الاسم الأول.",
     contact: "رقم الهاتف أو البريد الإلكتروني",
     message: "أخبرنا بالمزيد باختصار (اختياري)", messageHint: "لا تكتب رقم الهوية الشخصية أو المعلومات الصحية أو البنكية. يمكنك إخبارنا بها عند اللقاء.",
-    consent: "أوافق على استخدام هذه المعلومات لترتيب الاستشارة.", privacy: "اقرأ بيان الخصوصية (بالفنلندية)",
+    consent: "أوافق على استخدام هذه المعلومات لترتيب الاستشارة.",
     submit: "أرسل طلب الاستشارة",
     emergency: "إذا كنت في خطر مباشر، فاتصل بالرقم 112.",
   },
