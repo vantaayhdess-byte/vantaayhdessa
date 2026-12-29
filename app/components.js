@@ -5,6 +5,7 @@ function Links() {
       <a href="/tietoa-meista">Meistä</a>
       <a href="/toiminta">Toiminta</a>
       <a href="/toimintakalenteri">Toimintakalenteri</a>
+      <a href="/#ajankohtaista">Ajankohtaista</a>
       <a href="/kuvagalleria">Kuvagalleria</a>
       
       
@@ -20,7 +21,7 @@ export function Header() {
         <a className="brand" href="/">
           <img
             className="brand-logo"
-            src="/photos/logo.webp"
+            src="/images/vantaa-yhdessa-virallinen-logo.jpeg"
             alt="Vantaa yhdessä ry"
           />
           <span>
