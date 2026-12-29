@@ -1,16 +1,30 @@
+// Päävalikko: yksi linkki per osio. Osion omat alasivut ovat SectionNav-valikossa.
 const links = [
   ["/toiminta", "Toiminta"],
-  ["/toimintakalenteri", "Kalenteri"],
   ["/neuvonta", "Neuvonta"],
-  ["/#ajankohtaista", "Ajankohtaista"],
+  ["/jaseneksi", "Jäsenyys"],
+  ["/palaute", "Palaute"],
+  ["/ajankohtaista", "Ajankohtaista"],
   ["/tietoa-meista", "Meistä"],
-  ["/kuvagalleria", "Kuvat"],
-  ["/jaseneksi", "Liity jäseneksi"],
   ["/yhteystiedot", "Yhteystiedot"],
 ];
 const Links = () => links.map(([href, label]) => <a href={href} key={href}>{label}</a>);
 
-// Virallinen logo aina kokonaisena, valkoisella pohjalla ja vähintään 180 px leveänä (brändiohje 1.0).
+const activityPages = [
+  ["/toiminta", "Mitä teemme"],
+  ["/toimintakalenteri", "Viikko-ohjelma"],
+  ["/liikuntavuorot", "Liikuntavuorot"],
+  ["/kuvagalleria", "Kuvia toiminnasta"],
+];
+export function ActivityNav({ current }) {
+  return (
+    <nav className="lang-switch" aria-label="Toiminta">
+      {activityPages.map(([href, label]) => <a href={href} key={href} aria-current={href === current ? "page" : undefined}>{label}</a>)}
+    </nav>
+  );
+}
+
+// Virallinen logo aina kokonaisena ja valkoisella pohjalla. Koko on yhdistyksen toiveesta pienempi kuin brändiohjeen suositus (180 px).
 export function Logo({ className = "" }) {
   return (
     <a className={`logo-panel ${className}`} href="/">
@@ -28,7 +42,7 @@ export function Header() {
         <nav className="desktop-nav" aria-label="Päävalikko"><Links /></nav>
         <details className="mobile-menu">
           <summary>Valikko</summary>
-          <nav aria-label="Mobiilivalikko"><a href="/">Etusivu</a><Links /><a href="/palaute">Anna palautetta</a></nav>
+          <nav aria-label="Mobiilivalikko"><a href="/">Etusivu</a><Links /></nav>
         </details>
       </div>
     </header>
@@ -51,15 +65,15 @@ export function Footer() {
         <div>
           <h2>Tule käymään</h2>
           <p>Toimintakeskus, Myyräncolo 2. krs<br />Jönsaksentie 6 A, 01600 Vantaa</p>
-          <p>Kohtaamiskeskus ke–su klo 17–21<br />Neuvonta ti klo 10–14</p>
+          <p>Kohtaamiskeskus ke–su klo 17–21</p>
         </div>
         <div>
           <h2>Ota yhteyttä</h2>
           <p><a href="tel:+358465870831">046 587 0831</a><br /><a href="tel:+358468442177">046 844 2177</a><br /><a href="mailto:info@vantaayhdessary.fi">info@vantaayhdessary.fi</a></p>
         </div>
         <div>
-          <h2>Osallistu</h2>
-          <p><a href="/neuvonta">Pyydä neuvontaa</a><br /><a href="/jaseneksi">Liity jäseneksi</a><br /><a href="/palaute">Anna palautetta</a><br /><a href="https://www.instagram.com/vantaayhdessary/" target="_blank" rel="noreferrer">Instagram</a><br /><a href="https://www.facebook.com/Vantaayhdessa" target="_blank" rel="noreferrer">Facebook</a></p>
+          <h2>Seuraa meitä</h2>
+          <p><a href="https://www.instagram.com/vantaayhdessary/" target="_blank" rel="noreferrer">Instagram</a><br /><a href="https://www.facebook.com/Vantaayhdessa" target="_blank" rel="noreferrer">Facebook</a></p>
         </div>
       </div>
       <div className="wrap footer-bottom"><span>© {new Date().getFullYear()} Vantaa yhdessä ry, Y-tunnus 2917615-7</span><a href="/tietosuoja">Tietosuojaseloste</a></div>
