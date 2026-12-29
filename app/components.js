@@ -1,7 +1,7 @@
 // Päävalikko: yksi linkki per osio. Osion omat alasivut ovat SectionNav-valikossa.
 const links = [
   ["/toiminta", "Toiminta"],
-  ["/neuvonta", "Neuvonta"],
+  ["/neuvonta", "Neuvonta ja ohjaus"],
   ["/jaseneksi", "Jäsenyys"],
   ["/palaute", "Palaute"],
   ["/ajankohtaista", "Ajankohtaista"],
@@ -27,7 +27,7 @@ export function ActivityNav({ current }) {
 // Virallinen logo aina kokonaisena ja valkoisella pohjalla. Koko on yhdistyksen toiveesta pienempi kuin brändiohjeen suositus (180 px).
 export function Logo({ className = "" }) {
   return (
-    <a className={`logo-panel ${className}`} href="/">
+    <a className={`logo ${className}`} href="/">
       <img src="/images/vantaa-yhdessa-virallinen-logo.jpeg" width="1254" height="1254" alt="Vantaa yhdessä ry, yhteisöllisyyttä edistämässä. Etusivulle" />
     </a>
   );
@@ -64,8 +64,7 @@ export function Footer() {
         <Logo className="footer-logo" />
         <div>
           <h2>Tule käymään</h2>
-          <p>Toimintakeskus, Myyräncolo 2. krs<br />Jönsaksentie 6 A, 01600 Vantaa</p>
-          <p>Kohtaamiskeskus ke–su klo 17–21</p>
+          <p>Toimintakeskus, Myyräncolo 2. krs<br />Jönsaksentie 6 A, 01600 Vantaa<br />Avoinna ke–su klo 17–21</p>
         </div>
         <div>
           <h2>Ota yhteyttä</h2>
