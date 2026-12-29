@@ -21,7 +21,15 @@ function PublicationFeed() {
             <div className="publication-copy">
               <time className="publication-date" dateTime={post.date}>{post.label}</time>
               <h3>{post.title}</h3><p>{post.summary}</p>
-              <a className="publication-link" href={post.url} target="_blank" rel="noreferrer">Alkuperäinen julkaisu Instagramissa ↗</a>
+              {post.url ? (
+                <a className="publication-link" href={post.url} target="_blank" rel="noreferrer">Alkuperäinen julkaisu Instagramissa ↗</a>
+              ) : (
+                <div>
+                  <a className="publication-link" href="https://www.instagram.com/vantaayhdessary/" target="_blank" rel="noreferrer">Instagram ↗</a>
+                  {" · "}
+                  <a className="publication-link" href="https://www.facebook.com/Vantaayhdessa" target="_blank" rel="noreferrer">Facebook ↗</a>
+                </div>
+              )}
             </div>
           </article>
         ))}

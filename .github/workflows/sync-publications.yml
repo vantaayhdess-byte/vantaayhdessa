@@ -1,0 +1,33 @@
+name: Julkaise Instagramiin ja Facebookiin
+on:
+  push:
+    branches: [main]
+    paths: ['app/publications-approved.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vantaa-yhdessa-publications
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Tarkista hyväksytty sisältö
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tarkista virallinen logo ja julkaisulista
+        run: node scripts/sync-publications.mjs --validate
+      - name: Tarkista kanavat (ei lähetä julkaisua)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+        run: node scripts/sync-publications.mjs --check
+      - name: Julkaise hyväksytty uusi sisältö
+        if: github.event_name == 'push'
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+        run: node scripts/sync-publications.mjs --push
