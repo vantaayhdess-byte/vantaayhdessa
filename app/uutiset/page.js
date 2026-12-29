@@ -9,17 +9,10 @@ export default function UutisetPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="sisalto">
         <section
   className="page-intro"
-  style={{
-    backgroundImage:
-      'linear-gradient(rgba(255, 253, 253, 0.75), rgba(231, 205, 205, 0.58)), url("/images/uutiset.webp")',
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-  }}
 >
-          <div className="eyebrow">AJANKOHTAISTA</div>
           <h1>Wararka <span>cusub.</span></h1>
           <p>waxaa is badalay garoomada lagu ciyaaro.</p>
         </section>

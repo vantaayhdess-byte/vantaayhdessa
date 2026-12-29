@@ -12,28 +12,26 @@ export default function GalleryPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="sisalto">
         <section className="page-intro gallery-intro">
-          <div className="eyebrow">MEIDÄN YHTEISET HETKEMME</div>
           <h1>
-            Elämää <span>yhdessä.</span>
+            Elämää yhdessä
           </h1>
           <p>
             Kurkista mukaan yhdistyksemme arkeen. Yhteisiä retkiä, leikkiä,
             liikuntaa ja kohtaamisia — pieniä hetkiä, joista yhteisö rakentuu.
           </p>
         </section>
-        <section className="section gallery-page" aria-label="Kuvagalleria">
+        <section className="wrap section gallery-page" aria-label="Kuvagalleria">
           <Gallery photos={photos} />
         </section>
         <section
-          className="section video-gallery"
+          className="wrap section video-gallery"
           aria-labelledby="video-gallery-title"
         >
           <div className="section-heading">
-            <div className="eyebrow">LIIKKUVIA MUISTOJA</div>
             <h2 id="video-gallery-title">
-              Hetkiä <span>videolla.</span>
+              Hetkiä videolla
             </h2>
             <p>
               Lyhyitä välähdyksiä yhteisestä toiminnasta. Käynnistä video

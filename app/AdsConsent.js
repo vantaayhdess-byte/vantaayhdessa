@@ -60,8 +60,8 @@ function clearMeasurement() {
 }
 
 const buttonStyle = {
-  padding: "10px 15px", minHeight: 44, border: "1px solid #174b78", borderRadius: 8,
-  background: "#fff", color: "#174b78", fontSize: "0.95rem", fontWeight: 700,
+  padding: "10px 15px", minHeight: 44, border: "1px solid #035AA4", borderRadius: 8,
+  background: "#fff", color: "#035AA4", fontSize: "0.95rem", fontWeight: 700,
   cursor: "pointer", fontFamily: "inherit"
 };
 
@@ -114,13 +114,13 @@ export default function AdsConsent() {
   if (choice === null) return null;
   const showBanner = choice === "pending" || settingsOpen;
   if (!showBanner) {
-    return <button type="button" onClick={() => setSettingsOpen(true)} style={{ ...buttonStyle, position: "fixed", zIndex: 1100, bottom: 12, right: 12, fontSize: "0.8rem", padding: "6px 12px", background: "#fff", boxShadow: "0 2px 10px #0002" }}>Evästeasetukset</button>;
+    return <div className="cookie-settings"><div className="wrap"><button type="button" onClick={() => setSettingsOpen(true)}>Evästeasetukset</button></div></div>;
   }
   return (
-    <section aria-label="Evästeasetukset" style={{ position: "fixed", zIndex: 1100, bottom: 12, left: "50%", transform: "translateX(-50%)", width: "min(640px, calc(100% - 24px))", maxHeight: "calc(100dvh - 24px)", overflowY: "auto", boxSizing: "border-box", padding: 18, border: "1px solid #bfd0de", borderRadius: 14, background: "#fff", color: "#142b3e", boxShadow: "0 6px 32px #0003", fontSize: "0.95rem", lineHeight: 1.5 }}>
-      <h2 style={{ margin: "0 0 8px", fontSize: "1.2rem", color: "#174b78" }}>Evästeet ja mainonnan mittaus</h2>
+    <section aria-label="Evästeasetukset" style={{ position: "fixed", zIndex: 1100, bottom: 12, left: "50%", transform: "translateX(-50%)", width: "min(640px, calc(100% - 24px))", maxHeight: "calc(100dvh - 24px)", overflowY: "auto", boxSizing: "border-box", padding: 18, border: "1px solid #bfd0de", borderRadius: 14, background: "#fff", color: "#0D2B4E", boxShadow: "0 6px 32px #0003", fontSize: "0.95rem", lineHeight: 1.5 }}>
+      <h2 style={{ margin: "0 0 8px", fontSize: "1.2rem", color: "#035AA4" }}>Evästeet ja mainonnan mittaus</h2>
       <p style={{ margin: "0 0 8px" }}>Vantaa yhdessä ry käyttää vapaaehtoista Google Ads -mittausta selvittääkseen, auttavatko mainokset löytämään yhdistyksen toiminnan. Jos annat luvan, Google voi käsitellä sivun osoitetta, selaimen ja laitteen tietoja, IP-osoitetta ja puhelinlinkin klikkausta sekä käyttää mittausevästeitä. Mittausta ei käytetä mainosten personointiin.</p>
-      <p style={{ margin: "0 0 12px" }}>Mittaus on oletusarvoisesti pois päältä. Valintasi tallentuu selaimeesi 6 kuukaudeksi. Voit perua tai muuttaa valintaa koska tahansa kohdasta Evästeasetukset. Sivusto toimii myös ilman mittausta. <a href="https://policies.google.com/technologies/partner-sites?hl=fi" target="_blank" rel="noopener noreferrer" style={{ color: "#174b78", textDecoration: "underline" }}>Googlen tietojen käyttö</a> · <a href="/yhteystiedot" style={{ color: "#174b78", textDecoration: "underline" }}>Yhdistyksen yhteystiedot</a>.</p>
+      <p style={{ margin: "0 0 12px" }}>Mittaus on oletusarvoisesti pois päältä. Valintasi tallentuu selaimeesi 6 kuukaudeksi. Voit perua tai muuttaa valintaa koska tahansa kohdasta Evästeasetukset. Sivusto toimii myös ilman mittausta. <a href="https://policies.google.com/technologies/partner-sites?hl=fi" target="_blank" rel="noopener noreferrer" style={{ color: "#035AA4", textDecoration: "underline" }}>Googlen tietojen käyttö</a> · <a href="/yhteystiedot" style={{ color: "#035AA4", textDecoration: "underline" }}>Yhdistyksen yhteystiedot</a>.</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         <button type="button" style={buttonStyle} onClick={() => choose("rejected")}>Hylkää mittaus</button>
         <button type="button" style={buttonStyle} onClick={() => choose("accepted")}>Salli mittaus</button>

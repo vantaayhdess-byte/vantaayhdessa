@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
-import { Header, Footer } from "../components";
+import { Header, Footer, PageIntro } from "../components";
+import Week from "../Week";
+import { sports } from "../schedule";
 const pages = {
   "tietoa-meista": {
-    tag: "MEIDÄN YHTEISÖMME",
     title: "Vantaa kuuluu meille kaikille.",
     intro:
       "Hyvinvoivat perheet ja yhteisöllinen Vantaa — sitä varten olemme olemassa.",
@@ -24,7 +25,6 @@ const pages = {
     ],
   },
   toiminta: {
-    tag: "YHDESSÄ TEKEMISEN ILO",
     title: "Löydä oma tapasi osallistua.",
     intro:
       "Kohtaamisia, liikuntaa ja tukea arkeen. Toimintamme on tarkoitettu eri-ikäisille vantaalaisille.",
@@ -44,62 +44,15 @@ const pages = {
     ],
   },
   toimintakalenteri: {
-    tag: "TERVETULOA MUKAAN",
     title: "Yhteistä tekemistä viikkoon.",
     intro:
       "Toimintakalenteristamme löydät ajantasaiset tiedot toiminnastamme ja aikatauluistamme. Facebook- ja Instagram-sivuillamme jaamme uutisia, tiedotteita sekä kuvia ja videoita yhteisestä tekemisestämme.",
     sections: [
-      [
-        "Yhdistyksen kohtaamiskeskuksen toiminta",
-        "Aikuisten olohuonetoiminta ja nuorten vapaa-ajan avoin toiminta. Kohtaamiskeskuksessa tarjotaan kaikenikäisille mahdollisuus yhdessäoloon, kohtaamiseen ja mukavaan tekemiseen.  🕒 Keskiviikosta sunnuntaihin klo 17.00–21.00 📍 Yhdistyksen toimintakeskus.",
-      ],
-      [
-        "Tyttöjen kerho (10–13-vuotiaat)",
-        "Askartelua, pelailua ja läksytukea. 🕒 Torstaisin klo 17.00–19.00 📍 Myyrmäen asukastila. ",
-      ],
-      
-      [
-        "Tyttöjen vapaa-ajan kerho (13–17-vuotiaat)",
-        "Mukavaa yhdessäoloa, toimintaa ja vapaa-ajan tekemistä tytöille. 🕒 Kuukauden ensimmäisenä maanantaina klo 17.00–20.00 📍 Myyrmäen nuorisotalo.",
-      ],
-      [
-        "Poikien kerho (10–15-vuotiaat)",
-        "Pelailua, läksytukea ja mukavaa yhdessäoloa pojille. 🕒 Tiistaisin klo 17.00–20.00 📍 Yhdistyksen toimintakeskus  ",
-        
-      ],
-      [
-        "Nuorten aikuisten illat",
-        "Yhdessäoloa, musiikkia ja monipuolista vapaa-ajan toimintaa nuorille aikuisille. 🕒 keskiviikkoisin klo 17.00–19.00 📍 Skenesali.",
-      ],
-      [
-        "Lasten ja nuorten liikunta",
-        "Hakunila, Lehtikuusen koulu: pe 21–22, la 18–19, su 19–21. Länsimäki, Länsimäen koulu: ke 20.30–22, la 15–18, su 18–19. Rajakylä, Rajakylän koulu: pe 17–18. Pähkinärinne, Pähkinärinteen koulu: pe–su 20–22. Myyrmäki, Kilterin koulu: pe 19.30–21.30., su 18–20. Harrastukset ovat avoimia ja maksuttomia lapsille ja nuorille. Tervetuloa mukaan harrastamaan!",
-      ],
-      [
-        "Aikuisten liikuntaryhmät",
-        "Miesten palloilukerho Lauantaisin ja sunnuntaisin Myyrmäessä klo 20.00–22.00. Lisätiedot ja ilmoittautuminen: 📞 046 844 2177",
-      ],
-      
-      [
-        "Neuvontapalvelut",
-        "Monikielinen neuvonta tiistaisin klo 10.00-14.00. Muina päivinä palvelemme ajanvarauksella. Voit varata ajan puhelimitse tai sähköpostitse: 📞 046 844 2177 /046 587 0831  📧 info@vantaayhdessary.fi ",
-      ],
-      [
-        "Yhteinen pöytä – ruokajakelu",
-        "Ruokajakelu järjestetään tiistaisin toimintakeskuksessa klo 11.00–14.00.",
-      ],
-      
-      
-      
-      [
-        "Yhteistyökumppanit",
-        "Vantaan kaupunki, Yhteinen pöytä, Tusmo ry, Moniheli ry, FIMU ry, Velmy ry, Sahan-Seura ry, Bass Camp Helsinki ry ja Myyrmäen Lobby.",
-        
-      ],
+      ["Aikuisten liikuntaryhmät", "Miesten palloilukerho lauantaisin ja sunnuntaisin Myyrmäessä klo 20–22. Lisätiedot ja ilmoittautuminen: 046 844 2177."],
+      ["Yhteistyökumppanit", "Vantaan kaupunki, Yhteinen pöytä, Tusmo ry, Moniheli ry, FIMU ry, Velmu ry, Sahan-Seura ry, Bass Camp Helsinki ry ja Myyrmäen Lobby."],
     ],
   },
   yhteystiedot: {
-    tag: "OLL AAN YHTEYDESSÄ".replace("OLL AAN", "OLLAAN"),
     title: "Tervetuloa juttelemaan.",
     intro:
       "Haluatko mukaan toimintaan, tarvitsetko neuvontaa tai onko sinulla yhteistyöidea? Ota meihin yhteyttä.",
@@ -108,13 +61,19 @@ const pages = {
         "Vieraile toimistollamme",
         "Jönsaksentie 6 A 11, 01600 Vantaa. Myyräncolo – Myyrinpuhos, Myyrmäki. Sovi vierailusta etukäteen.",
       ],
-      ["Soita meille", "📞 046 587 0831 · 046 844 2177"],
-      ["Kirjoita meille", "📧 info@vantaayhdessary.fi "],
+      ["Soita meille", "046 587 0831\n046 844 2177"],
+      ["Kirjoita meille", "info@vantaayhdessary.fi"],
     ],
   },
 };
 export function generateStaticParams() {
   return Object.keys(pages).map((slug) => ({ slug }));
+}
+const labels = { "tietoa-meista": "Tietoa meistä", toiminta: "Toiminta", toimintakalenteri: "Toimintakalenteri 2027", yhteystiedot: "Yhteystiedot" };
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const p = pages[slug];
+  return p ? { title: `${labels[slug]} | Vantaa yhdessä ry`, description: p.intro, alternates: { canonical: `/${slug}` } } : {};
 }
 export default async function Page({ params }) {
   const { slug } = await params;
@@ -123,29 +82,29 @@ export default async function Page({ params }) {
   return (
     <>
       <Header />
-      <main>
-        <section className="page-intro">
-          <div className="eyebrow">{p.tag}</div>
-          <h1>{p.title}</h1>
-          <p>{p.intro}</p>
-        </section>
-        <section className="content-section">
-          {p.sections.map(([title, text]) => (
-            <article key={title}>
-              <h2>{title}</h2>
-              <p>{text}</p>
-            </article>
-          ))}
-          
-          <div className="actions">
-            <a className="button" href="mailto:info@vantaayhdessary.fi">
-              Lähetä sähköpostia ↗
-            </a>
-            <a className="text-link" href="tel:+358465870831">
-              Soita 046 587 0831 →
-            </a>
+      <main id="sisalto">
+        <PageIntro title={p.title}><p>{p.intro}</p></PageIntro>
+        {slug === "toimintakalenteri" && (
+          <div className="wrap section">
+            <h2>Viikko-ohjelma</h2>
+            <Week />
+            <h2 className="spaced" id="liikunta">Lasten ja nuorten liikunta</h2>
+            <p>Vuorot ovat maksuttomia ja avoimia lapsille ja nuorille.</p>
+            <table className="sports">
+              <thead><tr><th scope="col">Alue</th><th scope="col">Koulu</th><th scope="col">Ajat</th></tr></thead>
+              <tbody>{sports.map((s) => <tr key={s.school}><th scope="row">{s.area}</th><td>{s.school}</td><td>{s.times.map((t) => <span key={t}>{t}</span>)}</td></tr>)}</tbody>
+            </table>
           </div>
-        </section>
+        )}
+        <div className="wrap section prose">
+          {p.sections.map(([title, text]) => (
+            <section key={title}><h2>{title}</h2><p>{text}</p></section>
+          ))}
+          <div className="actions">
+            <a className="button" href="/neuvonta">Pyydä neuvontaa</a>
+            <a className="button secondary" href="tel:+358465870831">Soita 046 587 0831</a>
+          </div>
+        </div>
       </main>
       <Footer />
     </>
