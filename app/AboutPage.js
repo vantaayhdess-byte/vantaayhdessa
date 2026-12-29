@@ -1,10 +1,6 @@
 // Meistä-sivu. Visio ja missio ovat yhdistyksen vahvistetut tekstit; älä muuta niitä ilman hallituksen päätöstä.
+import { PageIntro } from "./components";
 import { href, texts } from "./lib/i18n";
-
-const partners = ["Yhteinen pöytä", "Tusmo ry", "Moniheli ry", "FIMU ry", "Velmu ry", "Sahan-Seura ry", "Bass Camp Helsinki ry", "Myyrmäen Lobby"];
-const Art = ({ name, alt, width, height, eager }) => (
-  <img src={`/images/meista-${name}.webp`} srcSet={`/images/meista-${name}-800.webp 800w, /images/meista-${name}.webp ${width}w`} sizes={eager ? "(max-width: 820px) 100vw, 55vw" : "(max-width: 820px) 130px, 380px"} width={width} height={height} alt={alt} loading={eager ? "eager" : "lazy"} />
-);
 
 // Otsikoiden kuvakkeet: visio = silmä, missio = maalitaulu, arvot = sydän. Koristeita, joten ruudunlukija ohittaa ne.
 const icons = {
@@ -14,61 +10,38 @@ const icons = {
 };
 const Title = ({ icon, children }) => <h2 className="about-title"><svg viewBox="0 0 48 48" aria-hidden="true">{icons[icon]}</svg>{children}</h2>;
 
+const Card = ({ image, alt, icon, title, children }) => (
+  <section className="about-card">
+    <img src={`/images/meista-${image}.webp`} width="1200" height="800" alt={alt} decoding="async" />
+    <Title icon={icon}>{title}</Title>
+    <div>{children}</div>
+  </section>
+);
+
 export default function AboutPage({ lang = "fi" }) {
   const t = texts[lang].about, front = texts[lang].front;
   return (
-    <div className="about">
-      <section className="hero about-hero">
-        <div className="hero-copy">
-          <h1>{t.title}</h1>
-          <Title icon="visio">{t.vision}</Title>
-          <p>{t.visionText}</p>
+    <>
+      <PageIntro title={t.title}><p>{t.whoText}</p></PageIntro>
+      <div className="about">
+        <div className="wrap about-core">
+          <Card image="visio-kortti" alt={t.alt[0]} icon="visio" title={t.vision}><p>{t.visionText}</p></Card>
+          <Card image="missio-kortti" alt={t.alt[1]} icon="missio" title={t.mission}><p>{t.missionText}</p></Card>
+          <Card image="arvot" alt={t.alt[2]} icon="arvot" title={t.values}>
+            <h3>{t.value1}</h3><p>{t.value1Text}</p>
+            <h3>{t.value2}</h3><p>{t.value2Text}</p>
+          </Card>
         </div>
-        <div className="hero-photo"><Art name="visio" eager width={2000} height={997} alt={t.alt[0]} /></div>
-      </section>
-
-      <div className="wrap about-core">
-        <section>
-          <Title icon="missio">{t.mission}</Title>
-          <div>
-            <div className="about-card">
-              <Art name="missio" width={1448} height={1090} alt={t.alt[1]} />
-              <div><p>{t.missionText}</p></div>
-            </div>
-          </div>
-        </section>
-        <section>
-          <Title icon="arvot">{t.values}</Title>
-          <div className="about-values">
-            <div className="about-card">
-              <Art name="yhteisolahtoisyys" width={1448} height={1090} alt={t.alt[2]} />
-              <div><h3>{t.value1}</h3><p>{t.value1Text}</p></div>
-            </div>
-            <div className="about-card">
-              <Art name="yhdenvertaisuus" width={1448} height={1090} alt={t.alt[3]} />
-              <div><h3>{t.value2}</h3><p>{t.value2Text}</p></div>
+        <section className="about-join">
+          <div className="wrap">
+            <img src="/images/meista-yhdenvertaisuus-800.webp" width="800" height="602" alt={t.alt[3]} loading="lazy" decoding="async" />
+            <div>
+              <h2>{t.join}</h2>
+              <div className="actions"><a className="button" href={href(lang, "/toiminta")}>{front.cards[0][2]}</a><a className="button secondary" href={href(lang, "/jaseneksi")}>{front.cards[2][2]}</a></div>
             </div>
           </div>
         </section>
       </div>
-
-      <section className="about-us">
-        <div className="wrap about-us-grid">
-          <div>
-            <h2>{t.who}</h2>
-            <p>{t.whoText}</p>
-          </div>
-          <div>
-            <h2>{t.partners}</h2>
-            <ul>{[t.city, ...partners].map((p) => <li key={p}><bdi>{p}</bdi></li>)}</ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="wrap about-join">
-        <h2>{t.join}</h2>
-        <div className="actions"><a className="button" href={href(lang, "/toiminta")}>{front.cards[0][2]}</a><a className="button secondary" href={href(lang, "/jaseneksi")}>{front.cards[2][2]}</a></div>
-      </section>
-    </div>
+    </>
   );
 }

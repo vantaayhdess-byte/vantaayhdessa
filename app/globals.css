@@ -158,43 +158,32 @@ aside > h2:first-child {margin-top:0;}
 .steps {padding-inline-start:1.3em;margin-bottom:1em;}
 .steps li + li {margin-top:8px;}
 
-/* Meistä: sama mittakaava kuin etusivulla. */
-.about h2 {font-size:28px;}
-.about-title {display:flex;align-items:center;gap:12px;}
+/* Meistä: visio, missio ja arvot kolmena samanlaisena palstana. */
+.about-core {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,3vw,44px);padding-block:clamp(40px,4.5vw,60px);}
+.about-card img {width:100%;border-radius:12px;}
+.about-title {display:flex;align-items:center;gap:12px;font-size:28px;margin-block:20px 12px;}
 .about-title svg {width:46px;height:46px;flex:none;fill:none;stroke:var(--blue);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;}
 .about-title .accent {stroke:var(--accent);}
-.about-hero .about-title svg {width:58px;height:58px;padding:7px;background:#fff;border-radius:50%;}
-.about-hero .hero-copy {padding-block:28px;}
-.about-hero h1 {font-size:clamp(28px,2.7vw,36px);}
-.about-hero h2 {font-size:26px;margin-top:20px;}
-.about-hero .hero-copy p {font-size:18px;line-height:1.5;margin-top:10px;max-width:30em;}
-.about-hero .hero-photo img {height:clamp(240px,26vw,340px);object-position:50% 70%;}
-.about-hero .hero-photo {display:grid;}
-.about-core {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,3vw,44px);padding-block:44px 52px;}
-.about-core > :last-child,.about-us-grid > :last-child {grid-column:span 2;}
-.about-core h2 {margin-bottom:16px;}
-.about-values {display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,3vw,44px);}
-.about-card img {width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:14px;}
-.about-card h3 {font-size:21px;margin-bottom:6px;}
-.about-card p {font-size:17px;line-height:1.5;}
-.about-us {background:var(--pale);padding-block:36px;}
-.about-us-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3vw,44px);}
-.about-us h2 {font-size:22px;margin-bottom:10px;}
-.about-us p,.about-us ul {font-size:17px;}
-.about-us ul {margin:0;padding:0;list-style:none;columns:3;column-gap:28px;}
-.about-us li {padding-block:3px;break-inside:avoid;}
-.about-join {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:32px;}
-.about-join h2 {font-size:24px;}
-.about-join .actions {margin:0;}
+.about-card h3 {font-size:20px;margin-bottom:4px;}
+.about-card p + h3 {margin-top:16px;}
+.about-card p {line-height:1.55;}
+.about-join {background:var(--pale);padding-block:32px;}
+.about-join .wrap {display:flex;align-items:center;gap:clamp(20px,4vw,56px);}
+.about-join img {width:260px;border-radius:12px;}
+.about-join h2 {font-size:28px;}
+.about-join .actions {margin-top:20px;}
 @media (max-width:900px) {
-  .about-core,.about-us-grid,.about-values {grid-template-columns:1fr;}
-  .about-values {gap:22px;}
-  .about-card {display:grid;grid-template-columns:clamp(112px,26vw,220px) 1fr;gap:16px;align-items:start;}
-  .about-core > :last-child,.about-us-grid > :last-child {grid-column:auto;}
-  .about-card img {margin:0;}
-  .about-us ul {columns:2;}
-  .about-hero .hero-photo img {height:clamp(170px,46vw,300px);}
-  .about-hero .hero-copy {padding-block:20px 24px;}
+  .about-title {font-size:23px;gap:8px;}
+  .about-title svg {width:36px;height:36px;}
+  .about-card p {font-size:17px;}
+}
+@media (max-width:680px) {
+  .about-core {grid-template-columns:1fr;gap:30px;padding-block:30px;}
+  .about-card {display:grid;grid-template-columns:112px 1fr;column-gap:16px;align-items:start;}
+  .about-card img {grid-row:1/span 2;height:112px;object-fit:cover;}
+  .about-title {margin-block:0 6px;}
+  .about-join .wrap {flex-direction:column;align-items:stretch;gap:18px;}
+  .about-join img {width:100%;}
 }
 
 footer {background:var(--ink);color:#fff;font-size:15px;line-height:1.6;padding-block:26px 16px;}
