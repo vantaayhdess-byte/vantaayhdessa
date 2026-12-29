@@ -1,5 +1,7 @@
-import { Header, Footer, PageIntro } from "../components";
-export const metadata = { title: "Tietosuojaseloste | Vantaa yhdessä ry", description: "Näin Vantaa yhdessä ry käsittelee henkilötietoja.", alternates: { canonical: "/tietosuoja" } };
+import { PageIntro } from "../components";
+import { Frame } from "../views";
+import { pageMeta } from "../lib/i18n";
+export const metadata = pageMeta("fi", "/tietosuoja", "Tietosuojaseloste | Vantaa yhdessä ry", "Näin Vantaa yhdessä ry käsittelee henkilötietoja.");
 const rows = [
   ["Jäsenluettelo", "Jäsenyyden hoito, kokouskutsut ja jäsenmaksut. Nimi, kotikunta, jäsenlaji, yhteystiedot, maksutiedot, hyväksymis- ja eropäivä.", "Lakisääteinen velvoite (yhdistyslaki 11 §) ja jäsensuhde", "Jäsenyyden ajan ja 2 vuotta sen päättymisestä"],
   ["Monikielinen neuvonta", "Asiakkaan asian hoitaminen ja ajanvaraus. Nimi, yhteystieto ja asian kuvaus.", "Suostumus", "12 kuukautta viimeisestä asioinnista"],
@@ -11,9 +13,7 @@ const rows = [
 ];
 export default function Page() {
   return (
-    <>
-      <Header />
-      <main id="sisalto">
+    <Frame lang="fi" path="/tietosuoja">
         <PageIntro title="Tietosuojaseloste"><p>Näin käsittelemme henkilötietoja. Päivitetty 30.12.2026.</p></PageIntro>
         <div className="wrap section prose">
           <section><h2>Rekisterinpitäjä</h2><p>Vantaa yhdessä ry, Y-tunnus 2917615-7<br />Jönsaksentie 6 A, 01600 Vantaa<br /><a href="mailto:info@vantaayhdessary.fi">info@vantaayhdessary.fi</a>, 046 587 0831</p><p>Tietosuoja-asioista vastaa hallituksen puheenjohtaja. Käsittelemme pyynnöt viimeistään kuukauden kuluessa.</p></section>
@@ -26,8 +26,6 @@ export default function Page() {
           <section><h2>Oikeutesi</h2><p>Voit tarkastaa tietosi, pyytää niiden korjaamista tai poistamista, rajoittaa tai vastustaa käsittelyä ja pyytää tietojen siirtoa. Voit perua suostumuksesi milloin tahansa. Lähetä pyyntö osoitteeseen <a href="mailto:info@vantaayhdessary.fi">info@vantaayhdessary.fi</a>. Voit myös tehdä valituksen tietosuojavaltuutetulle (<a href="https://tietosuoja.fi" target="_blank" rel="noreferrer">tietosuoja.fi</a>).</p><p>Emme tee automaattisia päätöksiä emmekä profiloi henkilöitä.</p></section>
           <section><h2>Evästeet</h2><p>Käytämme mainonnan mittausta vain, jos annat siihen luvan. Voit muuttaa valintaasi sivun alareunan kohdasta Evästeasetukset.</p></section>
         </div>
-      </main>
-      <Footer />
-    </>
+    </Frame>
   );
 }
