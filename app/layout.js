@@ -1,5 +1,6 @@
 import "./globals.css";
 import AdsConsent from "./AdsConsent";
+import DocumentLanguage from "./DocumentLanguage";
 
 export const metadata = {
   metadataBase: new URL("https://www.vantaayhdessary.fi"),
@@ -12,6 +13,7 @@ export default function Layout({ children }) {
   return (
     <html lang="fi">
       <body>
+        <DocumentLanguage />
         {children}
         <AdsConsent />
       </body>
