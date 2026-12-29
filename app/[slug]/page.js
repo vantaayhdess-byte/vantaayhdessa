@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Header, Footer, PageIntro } from "../components";
+import { Header, Footer, PageIntro, ActivityNav } from "../components";
 import Week from "../Week";
 import { sports } from "../schedule";
 const pages = {
@@ -22,16 +22,17 @@ const pages = {
         "Visio",
         "Visiomme on hyvinvoivat perheet ja nuoret sekä yhteisöllinen Vantaa, jossa jokainen tuntee kuuluvansa yhteisöön ja tulee kohdatuksi yhdenvertaisesti.",
       ],
+      ["Yhteistyökumppanit", "Vantaan kaupunki, Yhteinen pöytä, Tusmo ry, Moniheli ry, FIMU ry, Velmu ry, Sahan-Seura ry, Bass Camp Helsinki ry ja Myyrmäen Lobby."],
     ],
   },
   toiminta: {
     title: "Löydä oma tapasi osallistua.",
     intro:
-      "Kohtaamisia, liikuntaa ja tukea arkeen. Toimintamme on tarkoitettu eri-ikäisille vantaalaisille.",
+      "Kerhoja, liikuntaa ja yhteistä tekemistä eri-ikäisille vantaalaisille. Kaikki toimintamme on maksutonta.",
     sections: [
       [
         "Toimintakeskus",
-        "Toimintakeskus sijaitsee Länsi-Vantaalla Myyräncolon kulttuuritalon toisessa kerroksessa. Se on kaikenikäisille avoin kohtaamispaikka, jonka tavoitteena on edistää vieraskielisten kuntalaisten hyvinvointia ja osallisuutta. Toimintakeskus tarjoaa monipuolista ja helposti lähestyttävää toimintaa. Se on paikka, jossa voi viettää vapaa-aikaa, tavata uusia ihmisiä ja osallistua yhteiseen tekemiseen. Keskuksessa järjestetään tapahtumia ja työpajoja. Lisäksi tarjolla on monikielistä ohjausta ja neuvontaa maahanmuuttajille. Toiminnan tavoitteena on vahvistaa yhteisöllisyyttä, lisätä ihmisten välistä vuorovaikutusta ja edistää hyvää yhteiseloa.",
+        "Toimintakeskus sijaitsee Länsi-Vantaalla Myyräncolon kulttuuritalon toisessa kerroksessa. Se on kaikenikäisille avoin kohtaamispaikka, jonka tavoitteena on edistää vieraskielisten kuntalaisten hyvinvointia ja osallisuutta. Toimintakeskus tarjoaa monipuolista ja helposti lähestyttävää toimintaa. Se on paikka, jossa voi viettää vapaa-aikaa, tavata uusia ihmisiä ja osallistua yhteiseen tekemiseen. Keskuksessa järjestetään tapahtumia ja työpajoja. Toiminnan tavoitteena on vahvistaa yhteisöllisyyttä, lisätä ihmisten välistä vuorovaikutusta ja edistää hyvää yhteiseloa.",
       ],
       [
         "Jalkautuva nuorisotyö ja kerhotoiminta",
@@ -44,18 +45,19 @@ const pages = {
     ],
   },
   toimintakalenteri: {
-    title: "Yhteistä tekemistä viikkoon.",
-    intro:
-      "Toimintakalenteristamme löydät ajantasaiset tiedot toiminnastamme ja aikatauluistamme. Facebook- ja Instagram-sivuillamme jaamme uutisia, tiedotteita sekä kuvia ja videoita yhteisestä tekemisestämme.",
-    sections: [
-      ["Aikuisten liikuntaryhmät", "Miesten palloilukerho lauantaisin ja sunnuntaisin Myyrmäessä klo 20–22. Lisätiedot ja ilmoittautuminen: 046 844 2177."],
-      ["Yhteistyökumppanit", "Vantaan kaupunki, Yhteinen pöytä, Tusmo ry, Moniheli ry, FIMU ry, Velmu ry, Sahan-Seura ry, Bass Camp Helsinki ry ja Myyrmäen Lobby."],
-    ],
+    title: "Viikko-ohjelma",
+    intro: "Kerhot, kohtaamiskeskus ja muu viikoittainen toiminta. Muutoksista kerromme Instagramissa ja Facebookissa.",
+    sections: [],
+  },
+  liikuntavuorot: {
+    title: "Liikuntavuorot",
+    intro: "Lasten ja nuorten vuorot ovat avoimia ja maksuttomia. Tule mukaan!",
+    sections: [],
   },
   yhteystiedot: {
     title: "Tervetuloa juttelemaan.",
     intro:
-      "Haluatko mukaan toimintaan, tarvitsetko neuvontaa tai onko sinulla yhteistyöidea? Ota meihin yhteyttä.",
+      "Soita, kirjoita tai tule käymään toimintakeskuksessa.",
     sections: [
       [
         "Vieraile toimistollamme",
@@ -69,7 +71,8 @@ const pages = {
 export function generateStaticParams() {
   return Object.keys(pages).map((slug) => ({ slug }));
 }
-const labels = { "tietoa-meista": "Tietoa meistä", toiminta: "Toiminta", toimintakalenteri: "Toimintakalenteri 2027", yhteystiedot: "Yhteystiedot" };
+const activity = ["toiminta", "toimintakalenteri", "liikuntavuorot"];
+const labels = { "tietoa-meista": "Tietoa meistä", toiminta: "Toiminta", toimintakalenteri: "Viikko-ohjelma 2027", liikuntavuorot: "Liikuntavuorot 2027", yhteystiedot: "Yhteystiedot" };
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = pages[slug];
@@ -83,28 +86,26 @@ export default async function Page({ params }) {
     <>
       <Header />
       <main id="sisalto">
-        <PageIntro title={p.title}><p>{p.intro}</p></PageIntro>
-        {slug === "toimintakalenteri" && (
+        <PageIntro title={p.title}><p>{p.intro}</p>{activity.includes(slug) && <ActivityNav current={`/${slug}`} />}</PageIntro>
+        {slug === "toimintakalenteri" && <div className="wrap section"><h2 className="sr-only">Viikon tapahtumat päivittäin</h2><Week /></div>}
+        {slug === "liikuntavuorot" && (
           <div className="wrap section">
-            <h2>Viikko-ohjelma</h2>
-            <Week />
-            <h2 className="spaced" id="liikunta">Lasten ja nuorten liikunta</h2>
-            <p>Vuorot ovat maksuttomia ja avoimia lapsille ja nuorille.</p>
+            <h2>Lapset ja nuoret</h2>
             <table className="sports">
               <thead><tr><th scope="col">Alue</th><th scope="col">Koulu</th><th scope="col">Ajat</th></tr></thead>
               <tbody>{sports.map((s) => <tr key={s.school}><th scope="row">{s.area}</th><td>{s.school}</td><td>{s.times.map((t) => <span key={t}>{t}</span>)}</td></tr>)}</tbody>
             </table>
+            <h2 className="spaced">Aikuiset</h2>
+            <p>Miesten palloilukerho lauantaisin ja sunnuntaisin Myyrmäessä klo 20–22.<br />Lisätiedot ja ilmoittautuminen: <a href="tel:+358468442177">046 844 2177</a></p>
           </div>
         )}
-        <div className="wrap section prose">
-          {p.sections.map(([title, text]) => (
-            <section key={title}><h2>{title}</h2><p>{text}</p></section>
-          ))}
-          <div className="actions">
-            <a className="button" href="/neuvonta">Pyydä neuvontaa</a>
-            <a className="button secondary" href="tel:+358465870831">Soita 046 587 0831</a>
+        {p.sections.length > 0 && (
+          <div className="wrap section prose">
+            {p.sections.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
+            {slug === "toiminta" && <div className="actions"><a className="button" href="/toimintakalenteri">Katso viikko-ohjelma</a><a className="button secondary" href="/liikuntavuorot">Katso liikuntavuorot</a></div>}
+            {slug === "yhteystiedot" && <div className="actions"><a className="button" href="tel:+358465870831">Soita 046 587 0831</a><a className="button secondary" href="mailto:info@vantaayhdessary.fi">Lähetä sähköpostia</a></div>}
           </div>
-        </div>
+        )}
       </main>
       <Footer />
     </>

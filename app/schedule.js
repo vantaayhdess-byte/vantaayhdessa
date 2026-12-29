@@ -1,4 +1,4 @@
-// Viikko-ohjelma. Muokkaa aikoja vain tässä tiedostossa: etusivu ja toimintakalenteri päivittyvät.
+// Viikko-ohjelma ja liikuntavuorot. Muokkaa aikoja vain tässä tiedostossa. Neuvonta-ajat ovat tiedostossa lib/advice.js.
 const KESKUS = "Toimintakeskus, Myyräncolo 2. krs";
 
 export const week = [
@@ -6,7 +6,6 @@ export const week = [
     { time: "17–20", title: "Tyttöjen vapaa-ajan kerho, 13–17 v", place: "Myyrmäen nuorisotalo", note: "Kuukauden ensimmäinen maanantai" },
   ] },
   { day: "Tiistai", items: [
-    { time: "10–14", title: "Monikielinen neuvonta", place: KESKUS, href: "/neuvonta" },
     { time: "11–14", title: "Yhteinen pöytä, ruokajakelu", place: KESKUS },
     { time: "17–20", title: "Poikien kerho, 10–15 v", place: KESKUS },
   ] },
@@ -20,7 +19,7 @@ export const week = [
   ] },
   { day: "Perjantai–sunnuntai", items: [
     { time: "17–21", title: "Kohtaamiskeskus auki", place: KESKUS },
-    { time: "", title: "Liikuntavuorot viidessä koulussa", place: "Katso ajat kouluittain", href: "/toimintakalenteri#liikunta" },
+    { time: "", title: "Liikuntavuorot viidessä koulussa", place: "Katso ajat kouluittain", href: "/liikuntavuorot" },
   ] },
 ];
 

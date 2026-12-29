@@ -11,19 +11,19 @@ function SourceLinks({ post }) {
 }
 
 function PublicationFeed() {
-  const [first, ...rest] = publications;
+  const [first, ...rest] = publications; // Etusivulla kolme uusinta, loput sivulla /ajankohtaista.
   if (!first) return null;
   return (
     <section className="news" id="ajankohtaista" aria-labelledby="publications-title">
       <div className="wrap">
-        <div className="section-head"><h2 id="publications-title">Ajankohtaista</h2></div>
+        <div className="section-head"><h2 id="publications-title">Ajankohtaista</h2><a className="text-link" href="/ajankohtaista">Kaikki julkaisut</a></div>
         <div className="news-grid">
           <article className="news-first">
             <a className="poster" href={first.image} target="_blank" rel="noreferrer" aria-label={`Avaa juliste: ${first.title}`}><img src={first.image} alt="" loading="lazy" decoding="async" /></a>
             <div><time dateTime={first.date}>{first.label}</time><h3>{first.title}</h3><p>{first.summary}</p><SourceLinks post={first} /></div>
           </article>
           <div className="news-rest">
-            {rest.slice(0, 4).map((post) => (
+            {rest.slice(0, 2).map((post) => (
               <article key={post.id}>
                 <a className="poster" href={post.image} target="_blank" rel="noreferrer" aria-label={`Avaa juliste: ${post.title}`}><img src={post.image} alt="" loading="lazy" decoding="async" /></a>
                 <div><time dateTime={post.date}>{post.label}</time><h3>{post.title}</h3><SourceLinks post={post} /></div>

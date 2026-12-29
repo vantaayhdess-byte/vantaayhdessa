@@ -1,4 +1,4 @@
-import { Header, Footer } from "../components";
+import { Header, Footer, PageIntro, ActivityNav } from "../components";
 import Gallery from "../Gallery";
 import photos from "../photos.json";
 import videos from "../videos.json";
@@ -13,15 +13,7 @@ export default function GalleryPage() {
     <>
       <Header />
       <main id="sisalto">
-        <section className="page-intro gallery-intro">
-          <h1>
-            Elämää yhdessä
-          </h1>
-          <p>
-            Kurkista mukaan yhdistyksemme arkeen. Yhteisiä retkiä, leikkiä,
-            liikuntaa ja kohtaamisia — pieniä hetkiä, joista yhteisö rakentuu.
-          </p>
-        </section>
+        <PageIntro title="Kuvia toiminnasta"><p>Yhteisiä retkiä, leikkiä, liikuntaa ja kohtaamisia.</p><ActivityNav current="/kuvagalleria" /></PageIntro>
         <section className="wrap section gallery-page" aria-label="Kuvagalleria">
           <Gallery photos={photos} />
         </section>
