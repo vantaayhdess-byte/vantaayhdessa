@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { dirOf, href, languages, texts } from "./lib/i18n";
 
 const TAG_ID = "AW-18664156201";
 const CONVERSION = "AW-18664156201/k5B2CJe269cdEKnY4cNF";
@@ -66,6 +68,7 @@ const buttonStyle = {
 };
 
 export default function AdsConsent() {
+  const pathname = usePathname();
   const [choice, setChoice] = useState(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
@@ -112,19 +115,21 @@ export default function AdsConsent() {
   }
 
   if (choice === null) return null;
+  const first = pathname.split("/")[1];
+  const lang = languages.includes(first) ? first : "fi", t = texts[lang].cookies;
   const showBanner = choice === "pending" || settingsOpen;
   if (!showBanner) {
-    return <div className="cookie-settings"><div className="wrap"><button type="button" onClick={() => setSettingsOpen(true)}>Evästeasetukset</button></div></div>;
+    return <div className="cookie-settings" lang={lang} dir={dirOf(lang)}><div className="wrap"><button type="button" onClick={() => setSettingsOpen(true)}>{t.settings}</button></div></div>;
   }
   return (
-    <section aria-label="Evästeasetukset" style={{ position: "fixed", zIndex: 1100, bottom: 12, left: "50%", transform: "translateX(-50%)", width: "min(640px, calc(100% - 24px))", maxHeight: "calc(100dvh - 24px)", overflowY: "auto", boxSizing: "border-box", padding: 18, border: "1px solid #bfd0de", borderRadius: 14, background: "#fff", color: "#0D2B4E", boxShadow: "0 6px 32px #0003", fontSize: "0.95rem", lineHeight: 1.5 }}>
-      <h2 style={{ margin: "0 0 8px", fontSize: "1.2rem", color: "#035AA4" }}>Evästeet ja mainonnan mittaus</h2>
-      <p style={{ margin: "0 0 8px" }}>Vantaa yhdessä ry käyttää vapaaehtoista Google Ads -mittausta selvittääkseen, auttavatko mainokset löytämään yhdistyksen toiminnan. Jos annat luvan, Google voi käsitellä sivun osoitetta, selaimen ja laitteen tietoja, IP-osoitetta ja puhelinlinkin klikkausta sekä käyttää mittausevästeitä. Mittausta ei käytetä mainosten personointiin.</p>
-      <p style={{ margin: "0 0 12px" }}>Mittaus on oletusarvoisesti pois päältä. Valintasi tallentuu selaimeesi 6 kuukaudeksi. Voit perua tai muuttaa valintaa koska tahansa kohdasta Evästeasetukset. Sivusto toimii myös ilman mittausta. <a href="https://policies.google.com/technologies/partner-sites?hl=fi" target="_blank" rel="noopener noreferrer" style={{ color: "#035AA4", textDecoration: "underline" }}>Googlen tietojen käyttö</a> · <a href="/yhteystiedot" style={{ color: "#035AA4", textDecoration: "underline" }}>Yhdistyksen yhteystiedot</a>.</p>
+    <section lang={lang} dir={dirOf(lang)} aria-label={t.settings} style={{ position: "fixed", zIndex: 1100, bottom: 12, left: "50%", transform: "translateX(-50%)", width: "min(640px, calc(100% - 24px))", maxHeight: "calc(100dvh - 24px)", overflowY: "auto", boxSizing: "border-box", padding: 18, border: "1px solid #bfd0de", borderRadius: 14, background: "#fff", color: "#0D2B4E", boxShadow: "0 6px 32px #0003", fontSize: "0.95rem", lineHeight: 1.5 }}>
+      <h2 style={{ margin: "0 0 8px", fontSize: "1.2rem", color: "#035AA4" }}>{t.title}</h2>
+      <p style={{ margin: "0 0 8px" }}>{t.text}</p>
+      <p style={{ margin: "0 0 12px" }}>{t.text2} <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" style={{ color: "#035AA4", textDecoration: "underline" }}>{t.google}</a> · <a href={href(lang, "/yhteystiedot")} style={{ color: "#035AA4", textDecoration: "underline" }}>{t.contact}</a>.</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-        <button type="button" style={buttonStyle} onClick={() => choose("rejected")}>Hylkää mittaus</button>
-        <button type="button" style={buttonStyle} onClick={() => choose("accepted")}>Salli mittaus</button>
-        {choice !== "pending" && <button type="button" style={buttonStyle} onClick={() => setSettingsOpen(false)}>Sulje</button>}
+        <button type="button" style={buttonStyle} onClick={() => choose("rejected")}>{t.reject}</button>
+        <button type="button" style={buttonStyle} onClick={() => choose("accepted")}>{t.accept}</button>
+        {choice !== "pending" && <button type="button" style={buttonStyle} onClick={() => setSettingsOpen(false)}>{t.close}</button>}
       </div>
     </section>
   );

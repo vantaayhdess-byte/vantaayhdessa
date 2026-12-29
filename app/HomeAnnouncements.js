@@ -4,19 +4,22 @@ import {
   breakingNews,
 } from "./announcements";
 import { publications } from "./publications";
+import { href, texts } from "./lib/i18n";
+import { post } from "./lib/translations";
 
 // Etusivulla kolme uusinta julkaisua, loput sivulla /ajankohtaista.
-function PublicationFeed() {
+function PublicationFeed({ lang }) {
+  const t = texts[lang].front;
   if (!publications.length) return null;
   return (
     <section className="news" id="ajankohtaista" aria-labelledby="publications-title">
       <div className="wrap">
-        <div className="section-head"><h2 id="publications-title">Ajankohtaista</h2><a className="text-link" href="/ajankohtaista">Kaikki julkaisut</a></div>
+        <div className="section-head"><h2 id="publications-title">{t.news}</h2><a className="text-link" href={href(lang, "/ajankohtaista")}>{t.allNews}</a></div>
         <div className="news-grid">
-          {publications.slice(0, 3).map((post) => (
-            <a className="news-item" href={`/ajankohtaista#j${post.id}`} key={post.id}>
-              <img src={post.image} alt="" loading="lazy" decoding="async" />
-              <span><time dateTime={post.date}>{post.label}</time><strong>{post.title}</strong></span>
+          {publications.slice(0, 3).map((p) => post(lang, p)).map((p) => (
+            <a className="news-item" href={`${href(lang, "/ajankohtaista")}#j${p.id}`} key={p.id}>
+              <img src={p.image} alt="" loading="lazy" decoding="async" />
+              <span><time dateTime={p.date}>{p.label}</time><strong lang={p.untranslated ? "fi" : undefined}>{p.title}</strong></span>
             </a>
           ))}
         </div>
@@ -27,7 +30,7 @@ function PublicationFeed() {
 
 function EventAnnouncement({ event, titleId }) {
   return (
-    <section className="section wrap announcement-event" aria-labelledby={titleId}>
+    <section lang="fi" dir="ltr" className="section wrap announcement-event" aria-labelledby={titleId}>
       <div className="announcement-copy">
         <p className="event-label">{event.label}</p>
         <h2 id={titleId}>
@@ -82,7 +85,7 @@ function EventAnnouncement({ event, titleId }) {
 }
 
 // Each event and the news strip can be shown or hidden independently.
-export default function HomeAnnouncements() {
+export default function HomeAnnouncements({ lang = "fi" }) {
   const showFirst = eventAnnouncement.visibility === "show";
   const showSecond = secondEventAnnouncement.visibility === "show";
   const showNews = breakingNews.visibility === "show";
@@ -90,9 +93,10 @@ export default function HomeAnnouncements() {
 
   return (
     <div className="home-announcements">
-      <PublicationFeed />
+      <PublicationFeed lang={lang} />
+      {/* Tapahtumanostot ja uutisrivi näkyvät kaikilla kielillä suomeksi. */}
       {showNews && (
-        <aside className="breaking-news" aria-label="Ajankohtaista">
+        <aside lang="fi" dir="ltr" className="breaking-news" aria-label="Ajankohtaista">
           <span className="news-label">{breakingNews.label}</span>
           <div className="news-lines">
             <p>{breakingNews.line1}</p>

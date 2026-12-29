@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Photo from "./Photo";
+import { texts } from "./lib/i18n";
 
 const AUTOPLAY_DELAY = 4500;
 
@@ -27,8 +28,8 @@ function nearestStop(element, stops) {
   );
 }
 
-export default function Gallery({ photos, strip = false }) {
-  const [category, setCategory] = useState("Kaikki");
+export default function Gallery({ photos, t = texts.fi.gallery, strip = false }) {
+  const [category, setCategory] = useState(t.all);
   const [active, setActive] = useState(null);
   const [positions, setPositions] = useState([0]);
   const [current, setCurrent] = useState(0);
@@ -41,7 +42,7 @@ export default function Gallery({ photos, strip = false }) {
   const track = useRef(null);
   const dialog = useRef(null);
   const visible =
-    category === "Kaikki"
+    category === t.all
       ? photos
       : photos.filter((p) => p.category === category);
   const selected = active === null ? null : visible[active];
@@ -188,8 +189,8 @@ export default function Gallery({ photos, strip = false }) {
           </div>
         </div>
       ) : (
-        <div className="gallery-filters" aria-label="Kuvien aiheet">
-          {["Kaikki", ...new Set(photos.map((p) => p.category))].map(
+        <div className="gallery-filters" aria-label={t.topics}>
+          {[t.all, ...new Set(photos.map((p) => p.category))].map(
             (label) => (
               <button
                 type="button"
@@ -205,7 +206,7 @@ export default function Gallery({ photos, strip = false }) {
       )}
       {!strip && (
         <p className="gallery-count" aria-live="polite">
-          {visible.length} kuvaa · Avaa kuva suurempana painamalla.
+          {visible.length} {t.count}
         </p>
       )}
       <div
@@ -237,7 +238,7 @@ export default function Gallery({ photos, strip = false }) {
             type="button"
             key={photo.id}
             id={strip ? undefined : `photo-${photo.id}`}
-            aria-label={`Avaa kuva: ${photo.title}`}
+            aria-label={`${t.open}: ${photo.title}`}
             onClick={() => open(index)}
           >
             <div className="gallery-tile-image">
@@ -298,7 +299,7 @@ export default function Gallery({ photos, strip = false }) {
             autoFocus
             className="dialog-close"
             onClick={close}
-            aria-label="Sulje kuva"
+            aria-label={t.close}
           >
             ✕
           </button>
@@ -323,14 +324,14 @@ export default function Gallery({ photos, strip = false }) {
                   <button
                     type="button"
                     onClick={() => change(-1)}
-                    aria-label="Edellinen kuva"
+                    aria-label={t.prev}
                   >
                     ←
                   </button>
                   <button
                     type="button"
                     onClick={() => change(1)}
-                    aria-label="Seuraava kuva"
+                    aria-label={t.next}
                   >
                     →
                   </button>

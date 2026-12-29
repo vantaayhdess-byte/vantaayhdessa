@@ -1,3 +1,6 @@
+import { href, languages, pagePaths } from "./lib/i18n";
+
+const url = (lang, path) => `https://www.vantaayhdessary.fi${href(lang, path)}`.replace(/\/$/, "");
 export default function sitemap() {
-  return ["", "/neuvonta", "/neuvonta/en", "/neuvonta/so", "/neuvonta/ar", "/toiminta", "/toimintakalenteri", "/liikuntavuorot", "/ajankohtaista", "/tietoa-meista", "/kuvagalleria", "/jaseneksi", "/palaute", "/yhteystiedot", "/tietosuoja"].map((path) => ({ url: `https://www.vantaayhdessary.fi${path}` }));
+  return pagePaths.flatMap((path) => languages.map((lang) => ({ url: url(lang, path), alternates: { languages: Object.fromEntries(languages.map((l) => [l, url(l, path)])) } })));
 }
