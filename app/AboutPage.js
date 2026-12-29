@@ -68,7 +68,6 @@ export default function AboutPage({ lang = "fi" }) {
       <section className="wrap about-join">
         <h2>{t.join}</h2>
         <div className="actions"><a className="button" href={href(lang, "/toiminta")}>{front.cards[0][2]}</a><a className="button secondary" href={href(lang, "/jaseneksi")}>{front.cards[2][2]}</a></div>
-        <p className="about-note">{t.note}</p>
       </section>
     </div>
   );

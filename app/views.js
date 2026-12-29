@@ -78,7 +78,6 @@ function Activities({ lang }) {
           </section>
         ))}
         <div className="actions"><a className="button" href={href(lang, "/toimintakalenteri")}>{t.seeWeek}</a><a className="button secondary" href={href(lang, "/liikuntavuorot")}>{t.seeSports}</a></div>
-        <p className="about-note">{texts[lang].about.note}</p>
       </div>
     </>
   );
