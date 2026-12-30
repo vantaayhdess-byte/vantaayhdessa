@@ -74,6 +74,7 @@ export default function ContactForm({ form, subject, fields, submit, sentText, l
     try {
       const response = await fetch("/api/lomake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ form, values: check.clean, website: trap.current.value, elapsed: Date.now() - started.current }) });
       setState(response.ok ? "sent" : "email");
+      if (response.ok) window.dispatchEvent(new Event("lomake-lahetetty"));
     } catch { setState("email"); }
   }
 

@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 import { dirOf, href, languages, texts } from "./lib/i18n";
 
 const TAG_ID = "AW-18664156201";
-const CONVERSION = "AW-18664156201/k5B2CJe269cdEKnY4cNF";
-const KEY = "vantaa-ads-consent-v1";
+const PHONE_CLICK = "AW-18664156201/k5B2CJe269cdEKnY4cNF";
+const FORM_SENT = "AW-18664156201/s7XTCOnJjdgdEKnY4cNF";
+// v2: mittaukseen lisättiin lomakkeen lähetys, joten lupa kysytään uudelleen.
+const KEY = "vantaa-ads-consent-v2";
 const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 const SCRIPT_ID = "vantaa-google-ads-tag";
 const DENIED = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" };
@@ -44,6 +46,11 @@ function startMeasurement() {
   script.async = true;
   script.src = "https://www.googletagmanager.com/gtag/js?id=" + TAG_ID;
   document.head.appendChild(script);
+}
+
+function report(target) {
+  if (!document.getElementById(SCRIPT_ID) || typeof window.gtag !== "function") return;
+  window.gtag("event", "conversion", { send_to: target });
 }
 
 function clearMeasurement() {
@@ -94,12 +101,17 @@ export default function AdsConsent() {
     const reportPhoneClick = (event) => {
       if (!event.isTrusted || event.defaultPrevented || event.button !== 0 || !(event.target instanceof Element)) return;
       if (!event.target.closest('a[href^="tel:"]')) return;
-      if (!document.getElementById(SCRIPT_ID) || typeof window.gtag !== "function") return;
-      window.gtag("event", "conversion", { send_to: CONVERSION });
+      report(PHONE_CLICK);
       // Do not prevent or delay the visitor's ordinary telephone link.
     };
+    // ContactForm ilmoittaa vain onnistuneesta lähetyksestä. Lomakkeen nimeä tai sisältöä ei välitetä.
+    const reportFormSent = () => report(FORM_SENT);
     document.addEventListener("click", reportPhoneClick, true);
-    return () => document.removeEventListener("click", reportPhoneClick, true);
+    window.addEventListener("lomake-lahetetty", reportFormSent);
+    return () => {
+      document.removeEventListener("click", reportPhoneClick, true);
+      window.removeEventListener("lomake-lahetetty", reportFormSent);
+    };
   }, [choice]);
 
   function choose(value) {
