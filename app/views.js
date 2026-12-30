@@ -25,11 +25,11 @@ export function Frame({ lang, path, children }) {
   );
 }
 const Privacy = ({ lang }) => <a href={href(lang, "/tietosuoja")}>{texts[lang].readPrivacy}</a>;
-const Phone = () => <a href="tel:+358465870831">046 587 0831</a>;
+const Phone = () => <a href="tel:+358468442177">046 844 2177</a>;
 
 const organization = {
   "@context": "https://schema.org", "@type": "NGO", name: "Vantaa yhdessä ry", url: "https://www.vantaayhdessary.fi", foundingDate: "2018", taxID: "2917615-7",
-  logo: "https://www.vantaayhdessary.fi/images/vantaa-yhdessa-virallinen-logo.jpeg", email: "info@vantaayhdessary.fi", telephone: "+358465870831",
+  logo: "https://www.vantaayhdessary.fi/images/vantaa-yhdessa-virallinen-logo.jpeg", email: "info@vantaayhdessary.fi", telephone: "+358468442177",
   address: { "@type": "PostalAddress", streetAddress: "Jönsaksentie 6 A", postalCode: "01600", addressLocality: "Vantaa", addressCountry: "FI" },
   knowsLanguage: ["fi", "en", "so", "ar"], sameAs: ["https://www.instagram.com/vantaayhdessary/", "https://www.facebook.com/Vantaayhdessa"],
 };
@@ -118,9 +118,9 @@ function Contact({ lang }) {
       <PageIntro title={t.title}><p>{t.intro}</p></PageIntro>
       <div className="wrap section prose">
         <section><h2>{t.visit}</h2><p>{t.visitText}</p></section>
-        <section><h2>{t.call}</h2><p><Phone /><br /><a href="tel:+358468442177">046 844 2177</a></p></section>
+        <section><h2>{t.call}</h2><p><Phone /></p></section>
         <section><h2>{t.write}</h2><p><a href="mailto:info@vantaayhdessary.fi">info@vantaayhdessary.fi</a></p></section>
-        <div className="actions"><a className="button" href="tel:+358465870831">{t.callButton}</a><a className="button secondary" href="mailto:info@vantaayhdessary.fi">{t.writeButton}</a></div>
+        <div className="actions"><a className="button" href="tel:+358468442177">{t.callButton}</a><a className="button secondary" href="mailto:info@vantaayhdessary.fi">{t.writeButton}</a></div>
       </div>
     </>
   );
@@ -135,7 +135,7 @@ function News({ lang }) {
         {publications.map((p) => post(lang, p)).map((p) => (
           <article id={`j${p.id}`} key={p.id}>
             <a className="poster" href={p.image} target="_blank" rel="noreferrer" aria-label={`${t.poster}: ${p.title}`}><img src={p.image} alt="" loading="lazy" decoding="async" /></a>
-            <div><time dateTime={p.date}>{p.label}</time><div lang={p.untranslated ? "fi" : undefined} dir={p.untranslated ? "ltr" : undefined}><h2>{p.title}</h2><p>{p.summary}</p></div>{p.url && <a className="text-link" href={p.url} target="_blank" rel="noreferrer">{t.instagram}</a>}</div>
+            <div><time dateTime={p.date}>{p.label}</time><div lang={p.untranslated ? "fi" : undefined} dir={p.untranslated ? "ltr" : undefined}><h2>{p.title}</h2><p>{p.summary}</p></div></div>
           </article>
         ))}
       </div>
@@ -159,7 +159,7 @@ function Advice({ lang }) {
             <div><dt>{t.whenTitle}</dt><dd>{t.when}</dd></div>
             <div><dt>{t.whereTitle}</dt><dd>{t.where}</dd></div>
             <div><dt>{t.langTitle}</dt><dd>{t.langs}</dd></div>
-            <div><dt>{t.callTitle}</dt><dd><Phone /><br /><a href="tel:+358468442177">046 844 2177</a></dd></div>
+            <div><dt>{t.callTitle}</dt><dd><Phone /></dd></div>
           </dl>
           <p className="emergency">{t.emergency}</p>
         </aside>
