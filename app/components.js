@@ -72,7 +72,7 @@ export function Footer({ lang = "fi" }) {
         </div>
         <div>
           <h2>{t.contact}</h2>
-          <p><a href="tel:+358465870831">046 587 0831</a><br /><a href="tel:+358468442177">046 844 2177</a><br /><a href="mailto:info@vantaayhdessary.fi">info@vantaayhdessary.fi</a></p>
+          <p><a href="tel:+358468442177">046 844 2177</a><br /><a href="mailto:info@vantaayhdessary.fi">info@vantaayhdessary.fi</a></p>
         </div>
         <div>
           <h2>{t.follow}</h2>
