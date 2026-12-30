@@ -77,7 +77,7 @@ export const texts = {
     },
     cookies: {
       settings: "Evästeasetukset", title: "Evästeet ja mainonnan mittaus",
-      text: "Vantaa yhdessä ry käyttää vapaaehtoista Google Ads -mittausta selvittääkseen, auttavatko mainokset löytämään yhdistyksen toiminnan. Jos annat luvan, Google voi käsitellä sivun osoitetta, selaimen ja laitteen tietoja, IP-osoitetta ja puhelinlinkin klikkausta sekä käyttää mittausevästeitä. Mittausta ei käytetä mainosten personointiin.",
+      text: "Vantaa yhdessä ry käyttää vapaaehtoista Google Ads -mittausta selvittääkseen, auttavatko mainokset löytämään yhdistyksen toiminnan. Jos annat luvan, Google voi käsitellä sivun osoitetta, selaimen ja laitteen tietoja, IP-osoitetta, puhelinlinkin klikkausta ja tietoa siitä, että lomake on lähetetty, sekä käyttää mittausevästeitä. Lomakkeen sisältöä emme lähetä Googlelle. Mittausta ei käytetä mainosten personointiin.",
       text2: "Mittaus on oletusarvoisesti pois päältä. Valintasi tallentuu selaimeesi 6 kuukaudeksi. Voit perua tai muuttaa valintaa koska tahansa kohdasta Evästeasetukset. Sivusto toimii myös ilman mittausta.",
       google: "Googlen tietojen käyttö", contact: "Yhdistyksen yhteystiedot", reject: "Hylkää mittaus", accept: "Salli mittaus", close: "Sulje",
     },
@@ -148,7 +148,7 @@ export const texts = {
     },
     cookies: {
       settings: "Cookie settings", title: "Cookies and ad measurement",
-      text: "Vantaa yhdessä ry uses optional Google Ads measurement to find out whether ads help people find our activities. If you allow it, Google may process the page address, browser and device information, your IP address and clicks on phone links, and use measurement cookies. The measurement is not used to personalise ads.",
+      text: "Vantaa yhdessä ry uses optional Google Ads measurement to find out whether ads help people find our activities. If you allow it, Google may process the page address, browser and device information, your IP address, clicks on phone links and the fact that a form was sent, and use measurement cookies. We do not send the content of forms to Google. The measurement is not used to personalise ads.",
       text2: "Measurement is off by default. Your choice is saved in your browser for 6 months. You can withdraw or change it at any time under Cookie settings. The site also works without measurement.",
       google: "How Google uses data", contact: "Contact the association", reject: "Reject measurement", accept: "Allow measurement", close: "Close",
     },
@@ -219,7 +219,7 @@ export const texts = {
     },
     cookies: {
       settings: "Dejinta cookies-ka", title: "Cookies iyo cabbirka xayaysiiska",
-      text: "Ururka Vantaa yhdessä ry wuxuu isticmaalaa cabbirka Google Ads oo ikhtiyaari ah si loo ogaado in xayaysiisku dadka ka caawiyo helidda hawlaha ururka. Haddii aad oggolaato, Google waxay habayn kartaa cinwaanka bogga, xogta biraawsarka iyo qalabka, cinwaanka IP-ga iyo riixitaanka linkiga taleefanka, waxayna isticmaali kartaa cookies-ka cabbirka. Cabbirka looma isticmaalo in xayaysiisyada qof walba gaar loogu habeeyo.",
+      text: "Ururka Vantaa yhdessä ry wuxuu isticmaalaa cabbirka Google Ads oo ikhtiyaari ah si loo ogaado in xayaysiisku dadka ka caawiyo helidda hawlaha ururka. Haddii aad oggolaato, Google waxay habayn kartaa cinwaanka bogga, xogta biraawsarka iyo qalabka, cinwaanka IP-ga, riixitaanka linkiga taleefanka iyo in foom la diray, waxayna isticmaali kartaa cookies-ka cabbirka. Waxa foomka ku qoran Google uma dirno. Cabbirka looma isticmaalo in xayaysiisyada qof walba gaar loogu habeeyo.",
       text2: "Cabbirku wuu dansan yahay ilaa aad oggolaato. Doorashadaadu waxay biraawsarkaaga ku kaydsan tahay 6 bilood. Mar kasta waad ka noqon kartaa doorashadaada ama waad ka beddeli kartaa qaybta Dejinta cookies-ka. Boggu wuu shaqeeyaa cabbir la’aantii.",
       google: "Sida Google u isticmaasho xogta", contact: "Macluumaadka xiriirka ee ururka", reject: "Diid cabbirka", accept: "Oggolow cabbirka", close: "Xir",
     },
@@ -290,7 +290,7 @@ export const texts = {
     },
     cookies: {
       settings: "إعدادات ملفات تعريف الارتباط", title: "ملفات تعريف الارتباط وقياس الإعلانات",
-      text: "تستخدم جمعية Vantaa yhdessä ry قياس Google Ads الاختياري لمعرفة ما إذا كانت الإعلانات تساعد الناس على العثور على أنشطة الجمعية. إذا وافقت، يمكن لشركة Google معالجة عنوان الصفحة ومعلومات المتصفح والجهاز وعنوان IP والنقر على رابط الهاتف، واستخدام ملفات تعريف الارتباط للقياس. لا يُستخدم القياس لتخصيص الإعلانات.",
+      text: "تستخدم جمعية Vantaa yhdessä ry قياس Google Ads الاختياري لمعرفة ما إذا كانت الإعلانات تساعد الناس على العثور على أنشطة الجمعية. إذا وافقت، يمكن لشركة Google معالجة عنوان الصفحة ومعلومات المتصفح والجهاز وعنوان IP والنقر على رابط الهاتف ومعرفة أن نموذجًا قد أُرسل، واستخدام ملفات تعريف الارتباط للقياس. لا نرسل محتوى النماذج إلى Google. لا يُستخدم القياس لتخصيص الإعلانات.",
       text2: "القياس متوقف ما لم توافق عليه. يُحفظ اختيارك في متصفحك لمدة 6 أشهر، ويمكنك سحبه أو تغييره في أي وقت من إعدادات ملفات تعريف الارتباط. يعمل الموقع أيضًا دون القياس.",
       google: "كيف تستخدم Google البيانات", contact: "معلومات الاتصال بالجمعية", reject: "ارفض القياس", accept: "اسمح بالقياس", close: "إغلاق",
     },
