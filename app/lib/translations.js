@@ -38,6 +38,11 @@ export function slot(lang, s) {
 }
 
 const posts = {
+  "18264956959308807": [
+    ["Good vibes. A safe night.", "Celebrate sober! Enjoy music, games and friends without alcohol or drugs. Respect boundaries, look after friends and plan a safe way home. Fireworks: adults 18+ only, sober. If a friend won't wake or breathes abnormally, call 112. Happy New Year!"],
+    ["Farxad iyo habeen ammaan ah.", "Si nabad ah u dabaaldeg! Ku raaxayso muusig, ciyaaro iyo saaxiibbo adigoon isticmaalin khamri ama maandooriye. Ixtiraam xuduudaha dadka kale, daryeel saaxiibbadaa, qorshee safar ammaan ah oo guriga ah. Rashka: 18+ oo miyir qaba. Haddii saaxiibkaa aanu soo toosin ama neefsashadu aanay caadi ahayn, wac 112. Sannad cusub oo wanaagsan!"],
+    ["أجواء جميلة وليلة آمنة", "احتفل بأمان دون كحول أو مخدرات! استمتع بالموسيقى والألعاب والأصدقاء. احترم حدود الآخرين، واهتم بأصدقائك وخطط للعودة إلى المنزل بأمان. الألعاب النارية لمن بلغوا 18 عامًا فقط وهم غير مخمورين أو تحت تأثير المخدرات. إذا لم يستيقظ صديقك أو كان تنفسه غير طبيعي، اتصل بـ112. عام جديد سعيد!"],
+  ],
   "18133576711998485": [
     ["Celebrate safely – Happy New Year 2027!", "Fireworks may only be used by people aged 18 or over. Permitted hours without separate notification: 31 Dec 18:00 – 1 Jan 02:00. Choose an open, permitted area. Never aim fireworks at people, animals, vehicles or buildings. Wear safety goggles and keep a safe distance. Parents, discuss safety with your children. In an emergency, call 112."],
     ["Si nabad ah u dabaaldeg – sannad cusub oo wanaagsan 2027!", "Rashka waxaa isticmaali kara oo keliya dadka 18 jirka ah iyo wixii ka weyn. Waqtiga la oggol yahay iyada oo aan ogeysiis gaar ah loo baahnayn: 31.12. 18:00 – 1.1. 02:00. Dooro meel bannaan oo la oggol yahay. Weligaa rashka ha u jeedin dadka, xayawaanka, baabuurta ama dhismayaasha. Xiro muraayadaha badbaadada oo ka fogow rashka. Waalidow, carruurtiinna kala hadla badbaadada. Xaalad degdeg ah, wac 112."],
