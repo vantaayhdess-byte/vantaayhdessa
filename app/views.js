@@ -134,8 +134,8 @@ function News({ lang }) {
       <div className="wrap section post-list">
         {publications.map((p) => post(lang, p)).map((p) => (
           <article id={`j${p.id}`} key={p.id}>
-            <a className="poster" href={p.image} target="_blank" rel="noreferrer" aria-label={`${t.poster}: ${p.title}`}><img src={p.image} alt="" loading="lazy" decoding="async" /></a>
-            <div><time dateTime={p.date}>{p.label}</time><div lang={p.untranslated ? "fi" : undefined} dir={p.untranslated ? "ltr" : undefined}><h2>{p.title}</h2><p>{p.summary}</p></div></div>
+            <a className="poster" href={p.image} target="_blank" rel="noreferrer" aria-label={`${t.poster}: ${p.title}`}><img src={p.image} alt={p.alt || ""} loading="lazy" decoding="async" /></a>
+            <div><time dateTime={p.date}>{p.label}</time><div lang={p.untranslated ? "fi" : undefined} dir={p.untranslated ? "ltr" : undefined}><h2>{p.title}</h2><p style={p.video ? { whiteSpace: "pre-line", overflowWrap: "anywhere" } : undefined}>{p.musicUrl && p.summary.endsWith(p.musicUrl) ? <>{p.summary.slice(0, -p.musicUrl.length)}<a href={p.musicUrl} target="_blank" rel="noreferrer">{p.musicUrl}</a></> : p.summary}</p>{p.video && <video controls playsInline preload="metadata" poster={p.image} width={1920} height={1080} aria-label={p.title} style={{ width: "100%", height: "auto", aspectRatio: "16 / 9", display: "block", marginTop: 16 }} src={p.video} />}</div></div>
           </article>
         ))}
       </div>
