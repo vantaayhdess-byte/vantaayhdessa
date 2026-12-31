@@ -38,6 +38,11 @@ export function slot(lang, s) {
 }
 
 const posts = {
+  "18133576711998485": [
+    ["Celebrate safely – Happy New Year 2027!", "Fireworks may only be used by people aged 18 or over. Permitted hours without separate notification: 31 Dec 18:00 – 1 Jan 02:00. Choose an open, permitted area. Never aim fireworks at people, animals, vehicles or buildings. Wear safety goggles and keep a safe distance. Parents, discuss safety with your children. In an emergency, call 112."],
+    ["Si nabad ah u dabaaldeg – sannad cusub oo wanaagsan 2027!", "Rashka waxaa isticmaali kara oo keliya dadka 18 jirka ah iyo wixii ka weyn. Waqtiga la oggol yahay iyada oo aan ogeysiis gaar ah loo baahnayn: 31.12. 18:00 – 1.1. 02:00. Dooro meel bannaan oo la oggol yahay. Weligaa rashka ha u jeedin dadka, xayawaanka, baabuurta ama dhismayaasha. Xiro muraayadaha badbaadada oo ka fogow rashka. Waalidow, carruurtiinna kala hadla badbaadada. Xaalad degdeg ah, wac 112."],
+    ["احتفلوا بأمان – سنة جديدة سعيدة 2027!", "الألعاب النارية لمن بلغوا 18 عامًا فقط. الوقت المسموح دون إشعار خاص: 31 ديسمبر 18:00 – 1 يناير 02:00. اختاروا مكانًا مفتوحًا ومسموحًا به. لا توجهوا الألعاب النارية نحو الأشخاص أو الحيوانات أو السيارات أو المباني. ارتدوا نظارات واقية وحافظوا على مسافة آمنة. على الآباء التحدث مع أبنائهم عن السلامة. في حالة الطوارئ اتصلوا بالرقم 112."],
+  ],
   "17918836740481244": [
     ["The meeting centre is open at Christmas too", "Meeting centre Wed–Sun 17:00–21:00. On Tuesdays advice 10:00–14:00 and Yhteinen pöytä food distribution 11:00–14:00. Community centre, Myyräncolo, 2nd floor. Free and open to everyone."],
     ["Xarunta kulanka waa furan tahay xitaa Kirismaska", "Xarunta kulanku waxay furan tahay Arbaco–Axad 17:00–21:00. Talaadada: talo-bixin 10:00–14:00 iyo qaybinta cuntada ee Yhteinen pöytä 11:00–14:00. Ku soo dhawoow xarunta hawlaha, Myyräncolo, dabaqa labaad. Hawlaheennu waa bilaash, qof walbana waa u furan yihiin."],
